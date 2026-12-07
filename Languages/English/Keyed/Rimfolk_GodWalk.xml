@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    What a god walking on the map does (Source/ColonyCouncil/Gods/Presence/GodWalk.cs, GodWalkAsk.cs; docs/gods-walking.md).
+    {GOD} is the god as the colony knows it (GodAvatar.ShownName). The book's lines (CC_GodW_Saw_*) take {WHO}, the one who
+    saw it, and {HOME}.
+  -->
+
+  <!-- ================= Its Doing line: going to its place, and at it ================= -->
+
+  <CC_GodW_Going_Open>walking out into the open.</CC_GodW_Going_Open>
+  <CC_GodW_At_Open>standing in the open, looking about.</CC_GodW_At_Open>
+  <CC_GodW_Thing_Open>open ground</CC_GodW_Thing_Open>
+  <CC_GodW_Going_Fields>walking out to the fields.</CC_GodW_Going_Fields>
+  <CC_GodW_At_Fields>standing in the fields among the crops.</CC_GodW_At_Fields>
+  <CC_GodW_Thing_Fields>crops</CC_GodW_Thing_Fields>
+  <CC_GodW_Going_SickBed>going to the sick.</CC_GodW_Going_SickBed>
+  <CC_GodW_At_SickBed>standing by the {THING}, beside the sick.</CC_GodW_At_SickBed>
+  <CC_GodW_Thing_SickBed>bed</CC_GodW_Thing_SickBed>
+  <CC_GodW_Going_Walls>walking along the walls.</CC_GodW_Going_Walls>
+  <CC_GodW_At_Walls>standing by the {THING}, looking out.</CC_GodW_At_Walls>
+  <CC_GodW_Thing_Walls>wall</CC_GodW_Thing_Walls>
+  <CC_GodW_Going_Workshop>going to the workshop.</CC_GodW_Going_Workshop>
+  <CC_GodW_At_Workshop>standing by the {THING}.</CC_GodW_At_Workshop>
+  <CC_GodW_Thing_Workshop>workbench</CC_GodW_Thing_Workshop>
+  <CC_GodW_Going_Road>walking to the road.</CC_GodW_Going_Road>
+  <CC_GodW_At_Road>standing by the road, watching it.</CC_GodW_At_Road>
+  <CC_GodW_Thing_Road>road</CC_GodW_Thing_Road>
+  <CC_GodW_Going_Graves>going to the graves.</CC_GodW_Going_Graves>
+  <CC_GodW_At_Graves>standing by the {THING}.</CC_GodW_At_Graves>
+  <CC_GodW_Thing_Graves>grave</CC_GodW_Thing_Graves>
+  <CC_GodW_Going_Dark>going into the dark.</CC_GodW_Going_Dark>
+  <CC_GodW_At_Dark>standing in the dark, quite still.</CC_GodW_At_Dark>
+  <CC_GodW_Thing_Dark>dark</CC_GodW_Thing_Dark>
+  <CC_GodW_Going_Hearth>going to the fire.</CC_GodW_Going_Hearth>
+  <CC_GodW_At_Hearth>standing by the {THING}.</CC_GodW_At_Hearth>
+  <CC_GodW_Thing_Hearth>hearth</CC_GodW_Thing_Hearth>
+  <CC_GodW_Going_Trees>walking to the trees.</CC_GodW_Going_Trees>
+  <CC_GodW_At_Trees>standing under the {THING}.</CC_GodW_At_Trees>
+  <CC_GodW_Thing_Trees>trees</CC_GodW_Thing_Trees>
+  <CC_GodW_Going_Water>walking down to the water.</CC_GodW_Going_Water>
+  <CC_GodW_At_Water>standing at the water's edge.</CC_GodW_At_Water>
+  <CC_GodW_Thing_Water>water</CC_GodW_Thing_Water>
+  <CC_GodW_Going_Machines>going to the machines.</CC_GodW_Going_Machines>
+  <CC_GodW_At_Machines>standing by the {THING}, listening to it.</CC_GodW_At_Machines>
+  <CC_GodW_Thing_Machines>machine</CC_GodW_Thing_Machines>
+  <CC_GodW_Going_Empty>walking out to the empty ground.</CC_GodW_Going_Empty>
+  <CC_GodW_At_Empty>standing alone on the empty ground.</CC_GodW_At_Empty>
+  <CC_GodW_Thing_Empty>empty ground</CC_GodW_Thing_Empty>
+  <CC_GodW_Going_Herd>walking out to the animals.</CC_GodW_Going_Herd>
+  <CC_GodW_At_Herd>walking among the {THING}.</CC_GodW_At_Herd>
+  <CC_GodW_Thing_Herd>animals</CC_GodW_Thing_Herd>
+
+  <!-- Where it stands for something it seems to wait for. -->
+  <CC_GodW_Going_Want>walking over to the {THING}.</CC_GodW_Going_Want>
+  <CC_GodW_At_Want_Honour>standing by the {THING}, waiting.</CC_GodW_At_Want_Honour>
+  <CC_GodW_At_Want_Hearth>standing by the cold {THING}.</CC_GodW_At_Want_Hearth>
+  <CC_GodW_At_Want_Dead>standing over {THING}, who lies unburied.</CC_GodW_At_Want_Dead>
+  <CC_GodW_At_Want_Sick>standing by {THING}, who needs tending.</CC_GodW_At_Want_Sick>
+  <CC_GodW_At_Want_Broken>standing by the broken {THING}.</CC_GodW_At_Want_Broken>
+  <CC_GodW_At_Want_Harvest>standing in the field by the ripe {THING}.</CC_GodW_At_Want_Harvest>
+  <CC_GodW_At_Want_Wall>standing by the damaged {THING}.</CC_GodW_At_Want_Wall>
+  <CC_GodW_Thing_Want_Honour>shrine</CC_GodW_Thing_Want_Honour>
+  <CC_GodW_Thing_Want_Hearth>hearth</CC_GodW_Thing_Want_Hearth>
+  <CC_GodW_Thing_Want_Dead>the dead</CC_GodW_Thing_Want_Dead>
+  <CC_GodW_Thing_Want_Sick>the sick</CC_GodW_Thing_Want_Sick>
+  <CC_GodW_Thing_Want_Broken>machine</CC_GodW_Thing_Want_Broken>
+  <CC_GodW_Thing_Want_Harvest>crop</CC_GodW_Thing_Want_Harvest>
+  <CC_GodW_Thing_Want_Wall>wall</CC_GodW_Thing_Want_Wall>
+
+  <!-- ================= Its work where it stands ================= -->
+
+  <CC_GodW_Work_Harvest>The crops around {GOD} grew taller while it stood among them.</CC_GodW_Work_Harvest>
+  <CC_GodW_Work_Wild>The wild plants around {GOD} grew taller while it stood among them.</CC_GodW_Work_Wild>
+  <CC_GodW_Work_Storm>The plants around {GOD} came on in the rain while it stood out in it.</CC_GodW_Work_Storm>
+  <CC_GodW_Work_Healing>{PAWN}'s {THING} eased while {GOD} stood near.</CC_GodW_Work_Healing>
+  <CC_GodW_Work_HealingWound>{PAWN}'s {THING} began to close while {GOD} stood near.</CC_GodW_Work_HealingWound>
+  <CC_GodW_Work_Hunt>{PAWN}'s wounds healed while it was near {GOD}.</CC_GodW_Work_Hunt>
+  <CC_GodW_Work_War>{GOD} laid a hand on the {THING}, and the damage was mended.</CC_GodW_Work_War>
+  <CC_GodW_Work_Craft>{GOD} laid a hand on the {THING}, and the damage was mended.</CC_GodW_Work_Craft>
+  <CC_GodW_Work_Way>{PAWN} walked past {GOD} tired and came away rested.</CC_GodW_Work_Way>
+  <CC_GodW_Work_Night>{PAWN} slept more deeply with {GOD} near.</CC_GodW_Work_Night>
+  <CC_GodW_Work_Dead>Flowers came up beside {PAWN}'s grave where {GOD} stood.</CC_GodW_Work_Dead>
+  <CC_GodW_Work_DeadAny>Flowers came up beside a grave where {GOD} stood.</CC_GodW_Work_DeadAny>
+  <CC_GodW_Work_Hearth>The {THING} near {GOD} was burning low, and now it is full.</CC_GodW_Work_Hearth>
+  <CC_GodW_Work_HearthLit>The {THING} near {GOD} had gone cold, and now it is burning again.</CC_GodW_Work_HearthLit>
+  <CC_GodW_Work_Waters>Fresh {THING} lay on the bank by the water near {GOD}.</CC_GodW_Work_Waters>
+  <CC_GodW_Work_WatersGreen>The plants by the water near {GOD} grew taller.</CC_GodW_Work_WatersGreen>
+  <CC_GodW_Work_Machine>{GOD} laid a hand on the broken {THING}, and it ran again.</CC_GodW_Work_Machine>
+  <CC_GodW_Work_MachineMend>{GOD} laid a hand on the {THING}, and the damage was mended.</CC_GodW_Work_MachineMend>
+  <CC_GodW_Work_Void>The dirt and filth around {GOD} were gone.</CC_GodW_Work_Void>
+  <CC_GodW_Work_Finer>{PAWN} made a {QUALITY} piece with {GOD} standing beside them.</CC_GodW_Work_Finer>
+
+  <!-- The colony's book, the first time each work is seen in a stay. -->
+  <CC_GodW_Saw_Work_Harvest>{WHO} watched the crops grow taller around {GOD} as it stood in the fields at {HOME}.</CC_GodW_Saw_Work_Harvest>
+  <CC_GodW_Saw_Work_Wild>{WHO} watched the wild plants grow taller around {GOD} at {HOME}.</CC_GodW_Saw_Work_Wild>
+  <CC_GodW_Saw_Work_Storm>{WHO} saw the plants come on in the rain around {GOD} at {HOME}.</CC_GodW_Saw_Work_Storm>
+  <CC_GodW_Saw_Work_Healing>{WHO} saw {PAWN}'s {THING} ease while {GOD} stood near at {HOME}.</CC_GodW_Saw_Work_Healing>
+  <CC_GodW_Saw_Work_HealingWound>{WHO} saw {PAWN}'s {THING} begin to close while {GOD} stood near at {HOME}.</CC_GodW_Saw_Work_HealingWound>
+  <CC_GodW_Saw_Work_Hunt>{WHO} saw {PAWN}'s wounds heal near {GOD} at {HOME}.</CC_GodW_Saw_Work_Hunt>
+  <CC_GodW_Saw_Work_War>{WHO} saw {GOD} lay a hand on the {THING} at {HOME}, and the damage was gone.</CC_GodW_Saw_Work_War>
+  <CC_GodW_Saw_Work_Craft>{WHO} saw {GOD} lay a hand on the {THING} at {HOME}, and the cracks closed.</CC_GodW_Saw_Work_Craft>
+  <CC_GodW_Saw_Work_Way>{WHO} saw {PAWN} walk past {GOD} at {HOME} tired, and come away rested.</CC_GodW_Saw_Work_Way>
+  <CC_GodW_Saw_Work_Night>{WHO} saw {PAWN} sleep deeply with {GOD} standing near at {HOME}.</CC_GodW_Saw_Work_Night>
+  <CC_GodW_Saw_Work_Dead>{WHO} found flowers by {PAWN}'s grave at {HOME}, where {GOD} had stood.</CC_GodW_Saw_Work_Dead>
+  <CC_GodW_Saw_Work_DeadAny>{WHO} found flowers by a grave at {HOME}, where {GOD} had stood.</CC_GodW_Saw_Work_DeadAny>
+  <CC_GodW_Saw_Work_Hearth>{WHO} found the {THING} at {HOME} full again after {GOD} stood by it.</CC_GodW_Saw_Work_Hearth>
+  <CC_GodW_Saw_Work_HearthLit>{WHO} saw the cold {THING} at {HOME} burn again when {GOD} stood by it.</CC_GodW_Saw_Work_HearthLit>
+  <CC_GodW_Saw_Work_Waters>{WHO} found fresh {THING} on the bank at {HOME}, near where {GOD} stood by the water.</CC_GodW_Saw_Work_Waters>
+  <CC_GodW_Saw_Work_WatersGreen>{WHO} saw the plants by the water at {HOME} grow taller near {GOD}.</CC_GodW_Saw_Work_WatersGreen>
+  <CC_GodW_Saw_Work_Machine>{WHO} saw {GOD} lay a hand on the broken {THING} at {HOME}, and it ran again.</CC_GodW_Saw_Work_Machine>
+  <CC_GodW_Saw_Work_MachineMend>{WHO} saw {GOD} lay a hand on the {THING} at {HOME}, and the damage was gone.</CC_GodW_Saw_Work_MachineMend>
+  <CC_GodW_Saw_Work_Void>{WHO} saw the ground around {GOD} at {HOME} swept clean, though no one touched it.</CC_GodW_Saw_Work_Void>
+
+  <!-- ================= Where it waits ================= -->
+
+  <CC_GodW_Want_Honour>{GOD} has been standing by the {THING} for some time, as if waiting for someone to come.</CC_GodW_Want_Honour>
+  <CC_GodW_Want_Hearth>{GOD} has been standing by the cold {THING} for some time.</CC_GodW_Want_Hearth>
+  <CC_GodW_Want_Dead>{GOD} has been standing over {THING}, whom no one has buried.</CC_GodW_Want_Dead>
+  <CC_GodW_Want_Sick>{GOD} has been standing by {THING}, who needs tending.</CC_GodW_Want_Sick>
+  <CC_GodW_Want_Broken>{GOD} has been standing by the broken {THING} for some time.</CC_GodW_Want_Broken>
+  <CC_GodW_Want_Harvest>{GOD} has been standing in the field by the ripe {THING}.</CC_GodW_Want_Harvest>
+  <CC_GodW_Want_Wall>{GOD} has been standing by the damaged {THING} for some time.</CC_GodW_Want_Wall>
+
+  <CC_GodW_WantMet_Honour>Someone came to {GOD} where it waited. It moved on, and those near it felt its blessing.</CC_GodW_WantMet_Honour>
+  <CC_GodW_WantMet_Hearth>The fire is burning again. {GOD} turned from the hearth, and those near it felt its blessing.</CC_GodW_WantMet_Hearth>
+  <CC_GodW_WantMet_Dead>The dead have been taken in. {GOD} left the place, and those near it felt its blessing.</CC_GodW_WantMet_Dead>
+  <CC_GodW_WantMet_Sick>The sick one has been tended. {GOD} moved on, and those near it felt its blessing.</CC_GodW_WantMet_Sick>
+  <CC_GodW_WantMet_Broken>The machine is mended. {GOD} moved on, and those near it felt its blessing.</CC_GodW_WantMet_Broken>
+  <CC_GodW_WantMet_Harvest>The crop is in. {GOD} left the field, and those near it felt its blessing.</CC_GodW_WantMet_Harvest>
+  <CC_GodW_WantMet_Wall>The wall is mended. {GOD} moved on, and those near it felt its blessing.</CC_GodW_WantMet_Wall>
+
+  <CC_GodW_WantIgnored_Honour>No one came, and {GOD} left the place at last. Those who saw it say it seemed angry.</CC_GodW_WantIgnored_Honour>
+  <CC_GodW_WantIgnored_Hearth>{GOD} turned away from the cold hearth at last. Those who saw it say it seemed angry.</CC_GodW_WantIgnored_Hearth>
+  <CC_GodW_WantIgnored_Dead>{GOD} left the unburied dead at last. Those who saw it say it seemed angry.</CC_GodW_WantIgnored_Dead>
+  <CC_GodW_WantIgnored_Sick>{GOD} left the sick one's side at last. Those who saw it say it seemed angry.</CC_GodW_WantIgnored_Sick>
+  <CC_GodW_WantIgnored_Broken>{GOD} turned away from the broken machine at last. Those who saw it say it seemed angry.</CC_GodW_WantIgnored_Broken>
+  <CC_GodW_WantIgnored_Harvest>{GOD} left the unharvested field at last. Those who saw it say it seemed angry.</CC_GodW_WantIgnored_Harvest>
+  <CC_GodW_WantIgnored_Wall>{GOD} turned away from the damaged wall at last. Those who saw it say it seemed angry.</CC_GodW_WantIgnored_Wall>
+
+  <CC_GodW_Saw_WantMet_Honour>{WHO} saw {GOD} move on at {HOME} once someone had come to it, and felt a warmth come over them.</CC_GodW_Saw_WantMet_Honour>
+  <CC_GodW_Saw_WantMet_Hearth>{WHO} saw {GOD} turn from the hearth at {HOME} once the fire was lit, and felt a warmth come over them.</CC_GodW_Saw_WantMet_Hearth>
+  <CC_GodW_Saw_WantMet_Dead>{WHO} saw {GOD} leave the place at {HOME} once the dead were taken in, and felt a warmth come over them.</CC_GodW_Saw_WantMet_Dead>
+  <CC_GodW_Saw_WantMet_Sick>{WHO} saw {GOD} move on at {HOME} once the sick one was tended, and felt a warmth come over them.</CC_GodW_Saw_WantMet_Sick>
+  <CC_GodW_Saw_WantMet_Broken>{WHO} saw {GOD} move on at {HOME} once the machine was mended, and felt a warmth come over them.</CC_GodW_Saw_WantMet_Broken>
+  <CC_GodW_Saw_WantMet_Harvest>{WHO} saw {GOD} leave the field at {HOME} once the crop was in, and felt a warmth come over them.</CC_GodW_Saw_WantMet_Harvest>
+  <CC_GodW_Saw_WantMet_Wall>{WHO} saw {GOD} move on at {HOME} once the wall was mended, and felt a warmth come over them.</CC_GodW_Saw_WantMet_Wall>
+
+  <CC_GodW_Saw_WantIgnored_Honour>{WHO} saw {GOD} leave the place at {HOME} where it had waited, and thought it looked angry.</CC_GodW_Saw_WantIgnored_Honour>
+  <CC_GodW_Saw_WantIgnored_Hearth>{WHO} saw {GOD} turn away from the cold hearth at {HOME}, and thought it looked angry.</CC_GodW_Saw_WantIgnored_Hearth>
+  <CC_GodW_Saw_WantIgnored_Dead>{WHO} saw {GOD} leave the unburied dead at {HOME}, and thought it looked angry.</CC_GodW_Saw_WantIgnored_Dead>
+  <CC_GodW_Saw_WantIgnored_Sick>{WHO} saw {GOD} leave the sick one's side at {HOME}, and thought it looked angry.</CC_GodW_Saw_WantIgnored_Sick>
+  <CC_GodW_Saw_WantIgnored_Broken>{WHO} saw {GOD} turn away from the broken machine at {HOME}, and thought it looked angry.</CC_GodW_Saw_WantIgnored_Broken>
+  <CC_GodW_Saw_WantIgnored_Harvest>{WHO} saw {GOD} leave the unharvested field at {HOME}, and thought it looked angry.</CC_GodW_Saw_WantIgnored_Harvest>
+  <CC_GodW_Saw_WantIgnored_Wall>{WHO} saw {GOD} turn away from the damaged wall at {HOME}, and thought it looked angry.</CC_GodW_Saw_WantIgnored_Wall>
+
+  <!-- An angry god's one act of a stay. -->
+  <CC_GodW_Anger_Break>The {THING} near {GOD} broke down as it stood there.</CC_GodW_Anger_Break>
+  <CC_GodW_Anger_Wither>A strip of {THING} near {GOD} wilted as it passed.</CC_GodW_Anger_Wither>
+  <CC_GodW_Anger_Frighten>{GOD} turned on {THING}, who ran in fear.</CC_GodW_Anger_Frighten>
+  <CC_GodW_Saw_Anger_Break>{WHO} saw the {THING} at {HOME} break down as {GOD} stood beside it.</CC_GodW_Saw_Anger_Break>
+  <CC_GodW_Saw_Anger_Wither>{WHO} saw a strip of {THING} at {HOME} wilt as {GOD} passed.</CC_GodW_Saw_Anger_Wither>
+  <CC_GodW_Saw_Anger_Frighten>{WHO} saw {GOD} turn on {THING} at {HOME}, and {THING} ran.</CC_GodW_Saw_Anger_Frighten>
+
+  <!-- ================= Going to it ================= -->
+
+  <CC_GodW_Menu_Kneel>Kneel before {GOD}</CC_GodW_Menu_Kneel>
+  <CC_GodW_Menu_Offer>Bring {GOD} an offering: {THING}</CC_GodW_Menu_Offer>
+  <CC_GodW_Menu_Something>something from the stores</CC_GodW_Menu_Something>
+  <CC_GodW_Menu_Heal>Ask {GOD} to heal {PAWN}</CC_GodW_Menu_Heal>
+  <CC_GodW_Menu_HealSomeone>Ask {GOD} to heal someone</CC_GodW_Menu_HealSomeone>
+  <CC_GodW_Menu_Me>me</CC_GodW_Menu_Me>
+  <CC_GodW_Menu_Question>Ask {GOD} a question</CC_GodW_Menu_Question>
+  <CC_GodW_Menu_NoOffering>nothing in the stores it would take</CC_GodW_Menu_NoOffering>
+  <CC_GodW_Menu_NoneHurt>no one is hurt or sick</CC_GodW_Menu_NoneHurt>
+  <CC_GodW_Menu_Asked>went to it today already</CC_GodW_Menu_Asked>
+  <CC_GodW_Menu_Answered>it has answered enough people today</CC_GodW_Menu_Answered>
+  <CC_GodW_Menu_NotNow>not now</CC_GodW_Menu_NotNow>
+
+  <CC_GodW_Job_Kneel>kneeling before {GOD}.</CC_GodW_Job_Kneel>
+  <CC_GodW_Job_Offer>bringing {GOD} an offering.</CC_GodW_Job_Offer>
+  <CC_GodW_Job_Heal>asking {GOD} for healing.</CC_GodW_Job_Heal>
+  <CC_GodW_Job_Question>asking {GOD} a question.</CC_GodW_Job_Question>
+  <CC_GodW_Job_Gift>bringing {GOD} a gift.</CC_GodW_Job_Gift>
+
+  <CC_GodW_Asked_Kneel>{PAWN} knelt before {GOD}.</CC_GodW_Asked_Kneel>
+  <CC_GodW_Asked_Offer>{PAWN} brought {GOD} {THING}.</CC_GodW_Asked_Offer>
+  <CC_GodW_Asked_Heal>{PAWN} asked {GOD} to heal {PATIENT}.</CC_GodW_Asked_Heal>
+  <CC_GodW_Asked_Question>{PAWN} asked {GOD} a question.</CC_GodW_Asked_Question>
+
+  <CC_GodW_Did_Kneel>knelt before {GOD}</CC_GodW_Did_Kneel>
+  <CC_GodW_Did_Offer>brought {GOD} {THING}</CC_GodW_Did_Offer>
+  <CC_GodW_Did_Heal>asked {GOD} to heal {PATIENT}</CC_GodW_Did_Heal>
+  <CC_GodW_Did_Question>asked {GOD} a question</CC_GodW_Did_Question>
+
+  <CC_GodW_Answer_Blessing>It laid its blessing on {PAWN}.</CC_GodW_Answer_Blessing>
+  <CC_GodW_Answer_Gift>It left {WHAT} beside {PAWN}.</CC_GodW_Answer_Gift>
+  <CC_GodW_Answer_Inspiration>{PAWN} came away inspired ({WHAT}).</CC_GodW_Answer_Inspiration>
+  <CC_GodW_Answer_Healed>{PATIENT}'s {WHAT} eased at once.</CC_GodW_Answer_Healed>
+  <CC_GodW_Answer_Words>It answered: {WHAT}</CC_GodW_Answer_Words>
+  <CC_GodW_Answer_Ignored>It did not look at {PAWN}.</CC_GodW_Answer_Ignored>
+  <CC_GodW_Answer_TurnedAway>It turned its back and walked off.</CC_GodW_Answer_TurnedAway>
+  <CC_GodW_Answer_Frightens>It reared up at {PAWN}, who ran.</CC_GodW_Answer_Frightens>
+  <CC_GodW_Answer_OfferLeft>It left the offering where it lay.</CC_GodW_Answer_OfferLeft>
+  <CC_GodW_InspiredWhy>This came after standing before {GOD}.</CC_GodW_InspiredWhy>
+
+  <CC_GodW_Saw_Answer_Blessing>{WHO} {ASKED} at {HOME}, and felt its blessing come over them.</CC_GodW_Saw_Answer_Blessing>
+  <CC_GodW_Saw_Answer_Gift>{WHO} {ASKED} at {HOME}, and found {WHAT} beside them after.</CC_GodW_Saw_Answer_Gift>
+  <CC_GodW_Saw_Answer_Inspiration>{WHO} {ASKED} at {HOME}, and came away with a new idea.</CC_GodW_Saw_Answer_Inspiration>
+  <CC_GodW_Saw_Answer_Healed>{WHO} {ASKED} at {HOME}, and {PATIENT}'s {WHAT} eased at once.</CC_GodW_Saw_Answer_Healed>
+  <CC_GodW_Saw_Answer_Words>{WHO} {ASKED} at {HOME}, and it answered: {WHAT}</CC_GodW_Saw_Answer_Words>
+  <CC_GodW_Saw_Answer_Ignored>{WHO} {ASKED} at {HOME}, and it did not look at them.</CC_GodW_Saw_Answer_Ignored>
+  <CC_GodW_Saw_Answer_TurnedAway>{WHO} {ASKED} at {HOME}, and it turned its back on them.</CC_GodW_Saw_Answer_TurnedAway>
+  <CC_GodW_Saw_Answer_Frightens>{WHO} {ASKED} at {HOME}, and it reared up at them so that they ran.</CC_GodW_Saw_Answer_Frightens>
+
+  <!-- ================= Others on the map, the land and the air ================= -->
+
+  <CC_GodW_Gift>{PAWN} of {FACTION} laid {THING} before {GOD}, and it was taken. {FACTION} think well of the colony for hosting it.</CC_GodW_Gift>
+  <CC_GodW_Weather>The weather turned to {WEATHER} while {GOD} walked the land.</CC_GodW_Weather>
+  <CC_GodW_Steadied>The colony's fighters near {GOD} are steadier.</CC_GodW_Steadied>
+  <CC_GodW_Fled>{PAWN} broke and ran from {GOD}.</CC_GodW_Fled>
+  <CC_GodW_FledWhy>{GOD} came near</CC_GodW_FledWhy>
+
+  <!-- ================= What stays ================= -->
+
+  <CC_GodW_Hours>{N} hours</CC_GodW_Hours>
+  <CC_GodW_ADay>a whole day</CC_GodW_ADay>
+  <CC_GodW_Days>{N} days</CC_GodW_Days>
+  <CC_GodW_Memory>the days {GOD} walked among us</CC_GodW_Memory>
+  <CC_GodW_Mark_Open>stood in the open for {LONG}</CC_GodW_Mark_Open>
+  <CC_GodW_Mark_Fields>stood in the fields for {LONG}</CC_GodW_Mark_Fields>
+  <CC_GodW_Mark_SickBed>stood by the sick for {LONG}</CC_GodW_Mark_SickBed>
+  <CC_GodW_Mark_Walls>stood by the walls for {LONG}</CC_GodW_Mark_Walls>
+  <CC_GodW_Mark_Workshop>stood by the workbenches for {LONG}</CC_GodW_Mark_Workshop>
+  <CC_GodW_Mark_Road>stood by the road for {LONG}</CC_GodW_Mark_Road>
+  <CC_GodW_Mark_Graves>stood by the graves for {LONG}</CC_GodW_Mark_Graves>
+  <CC_GodW_Mark_Dark>stood in the dark for {LONG}</CC_GodW_Mark_Dark>
+  <CC_GodW_Mark_Hearth>stood by the hearth for {LONG}</CC_GodW_Mark_Hearth>
+  <CC_GodW_Mark_Trees>stood under the trees for {LONG}</CC_GodW_Mark_Trees>
+  <CC_GodW_Mark_Water>stood by the water for {LONG}</CC_GodW_Mark_Water>
+  <CC_GodW_Mark_Machines>stood by the machines for {LONG}</CC_GodW_Mark_Machines>
+  <CC_GodW_Mark_Empty>stood on the empty ground for {LONG}</CC_GodW_Mark_Empty>
+  <CC_GodW_Mark_Herd>stood among the animals for {LONG}</CC_GodW_Mark_Herd>
+  <CC_GodW_Mark_Want>stood waiting for {LONG}</CC_GodW_Mark_Want>
+  <CC_GodW_Stayed_Title>The {KIND} stayed</CC_GodW_Stayed_Title>
+  <CC_GodW_Stayed_Text>{PAWN}, a wild {KIND} that walked beside {GOD} for more than a day, did not go when it went. It stayed with the colony, calmer than others of its kind, with a pale mark in its coat where the god's light fell.</CC_GodW_Stayed_Text>
+  <CC_GodW_Saw_Stayed>{WHO} saw the wild {KIND} that had walked beside {GOD} stay at {HOME} when the god was gone.</CC_GodW_Saw_Stayed>
+
+</LanguageData>

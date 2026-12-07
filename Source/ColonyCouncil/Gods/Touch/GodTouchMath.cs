@@ -341,7 +341,10 @@ namespace ColonyCouncil
             "CC_GodR8_Saw_",
             // The content round 9's on the land (Gods/OnMap/OwnRound9.cs): each leaves its own (the young trees grown, the spring,
             // the cat that stays).
-            "CC_GodR9_Saw_"
+            "CC_GodR9_Saw_",
+            // A walking god's stay (Gods/Presence/GodWalk.cs, GodWalkAsk.cs): its work where it stands, its want met or left, its
+            // anger, an answer to someone who came to it, the animal that stayed: each is its own effect.
+            "CC_GodW_Saw_"
         };
 
         /// <summary>The Guest's small tests' keys begin so (CC_GodO_Saw_TestStory, _TestCook ...).</summary>

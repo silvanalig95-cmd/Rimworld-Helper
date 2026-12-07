@@ -465,6 +465,7 @@
     <Compile Include="../../Source/ColonyCouncil/Gods/Touch/GodImpactMath.cs" Link="GodImpactMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/Worship/OfferingGiftMath.cs" Link="OfferingGiftMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/Worship/GodPlacesMath.cs" Link="GodPlacesMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Gods/Presence/GodWalkMath.cs" Link="GodWalkMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/OnMap/OwnBetweenFaithMath.cs" Link="OwnBetweenFaithMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Happenings/Round3EventsMath.cs" Link="Round3EventsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/OnMap/Round8GodsCouncilMath.cs" Link="Round8GodsCouncilMath.cs" />

@@ -90,6 +90,37 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Done (7 December 2026, the player's go of 6 December; released 0.448.0): what a god walking on the map does.**
+  The player, of Tamiu: "while she's cool and certainly having a godly presence, there isn't really any impact", and on
+  6 December: "start off with the gods". Proposal A's eleven points (the held entry "what a god walking on the map
+  does" below, now built); `docs/gods-walking.md` has the audit (what was there per point) and the whole of it. In
+  short: every shown god on a home map keeps a stay of its own (`GodWalkState` on the avatar, run in the gods' hour and
+  every 500 ticks near it), whatever brought it, with no new event or GodWill arc. It goes to its domain's places when
+  free, and the Doing line says what it does there. It does its domain's work where it stands, three a day at most,
+  shown by its own look and Quiet Wonders, the first of each kind told and kept in the book; a craft or machine god
+  beside a maker makes the piece a step finer. Colonists right-click it to kneel, bring an offering from the stores of
+  its liking (`Offerings.Pick`), ask it to heal someone or ask a question; it answers as seen (blessing, a find, an
+  inspiration, a healing, its words in the old voice, ignored, turned away; a scorned god in a black temper frightens,
+  where harm may come), three a day, each colonist once a day; moods, messages, the book and the book's gifts. Those
+  near feel it (awe, wonder, unease, fear), another faith's firm believer wavers a little. Animals follow it,
+  predators near it leave off, a hurt one heals, a wild one that walked with it a day may stay, marked and named. Its
+  weather comes with it, warmth or chill near it, fires steady or go out, plants grow. Guests of its people are glad,
+  a visitor brings it a gift, raiders falter and a few run, the war god steadies drafted fighters. Twice a stay it
+  waits for something, shown by where it stands (a cold hearth, the unburied dead, a sick one, a broken machine, a ripe
+  crop, a damaged wall, or someone to come to it): done, a blessing; left 30 hours, its temper turns and once a stay,
+  at the harm budget's rate, it breaks a machine, wilts a strip of crops or frightens someone. Where it stood longest
+  becomes one of its marks, and those who were near share the memory. Its light falls on the large portrait of those
+  near it, and the effects window names it. Files: `Gods/Presence/GodWalk.cs`, `GodWalkAsk.cs`, `GodWalkPatches.cs`,
+  `GodWalkMath.cs`, `Defs/GodDefs/Rimfolk_GodWalk.xml`, `Languages/English/Keyed/Rimfolk_GodWalk.xml`; small hooks in
+  `GodAvatar.cs`, `GodsOnMapBook.cs`, `GodTouchMath.cs` (the walk's book keys are own-effect keys), `GodTouchEffects.cs`
+  (flowers and fishes shared), `FaceEngineFxNear.cs` and `FaceEngineFxNow.cs`. No new saved collection.
+  **Not tried in the game**: the places reached and their Doing lines (a beast and a walled base's doors), the audience
+  job (the god holding still, the kneeling, the laid offering), every domain's work on a real map, the weather and a
+  room's warmth or chill, a predator breaking off, raiders faltering, the finer piece, a visitor's gift walk, the animal
+  that stays, and the god's light on the portrait. **Open questions** (in the lead's report): the colony's daily cap on
+  answers, whether an ignored want may bring an act, the animal that stays, and whether a god's own body should stay
+  behind (today every god body still vanishes; the mark lands on the animal that walked with it). Tests: GodWalkTests,
+  ImmersionTests (the four new spoken pools).
 - **Fixed (7 December 2026, released 0.447.1; the rule "Draw from the full mod pool", found by the B1 proposal list,
   `docs/content-B1-proposals.md` point 0): the peoples' gifts drew on the base game only.** The Helix Works' gene work
   (`PeoplesGMath.Offered`) now also offers the gentle genes of the player's active gene mods (Alpha Genes' acid immunity,
@@ -1564,6 +1595,8 @@ most sense." So, in this order, three builds at a time:
   camps (NPC mind 3 to 5), the peoples' events, the colonists' lives, the land and weather, world events, the council
   and decrees, quests and hired help, encounters, and the gods (A above) near the end; each event asked what it changes
   on the map, who reacts, what can be done with it and what follows, and the gaps proposed as a list per round.
+  **A built (7 December 2026)**: the Done entry "what a god walking on the map does" near the top, and
+  `docs/gods-walking.md`.
 - **Built (5 December 2026, 0.430.0, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the

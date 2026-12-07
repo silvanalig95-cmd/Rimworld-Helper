@@ -16,6 +16,7 @@ public static class ImmersionTests
 {
     private static readonly string[] SpokenPools =
     {
+        "Rimfolk_Pool_GodWalk_Work", "Rimfolk_Pool_GodWalk_Want", "Rimfolk_Pool_GodWalk_Ask", "Rimfolk_Pool_GodWalk_Answer",
         "Council_Pool_SayFeeling", "Council_Pool_SayAilment", "Council_Pool_SayConvalescing", "Council_Pool_SayStory", "Council_Pool_SayTomorrow",
         "Council_Pool_SaySetback", "Council_Pool_SayTakenBack", "Council_Pool_SayNemesis", "Council_Pool_SayWish", "Council_Pool_SayFirstSnow",
         "Council_Pool_SayHeatWave", "Council_Pool_SayColdSnap", "Council_Pool_SayStorm", "Council_Pool_HabitGrave", "Council_Pool_HabitLookOut",

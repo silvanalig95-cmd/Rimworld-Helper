@@ -5,6 +5,19 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A god walking among you
+
+*7 December 2026, version 0.448.0*
+
+- A god walking on the map now goes to its own places (fields, sick beds, workshops, graves, the kitchen fire, water, trees) and its Doing line says what it does there.
+- Every few hours it does a piece of its domain's work where it stays, shown on the map: crops ripen a little, a fever eases, a machine is mended, a cold hearth lights; a craft or machine god beside someone at work makes the piece one step finer.
+- Right-click it to kneel, bring an offering, ask it to heal someone or ask it a question; it answers with a blessing, a gift, an inspiration, its own words, silence or a turned back, and the keeper writes it in the book.
+- Those near it feel awe or unease by their faith, animals follow it and predators leave off, its weather comes with it, and fires and plants near it answer.
+- Visitors of its people are glad and may bring it a gift; raiders near it falter and a few run; the war god steadies drafted fighters.
+- Twice in a stay it waits for something, shown by where it stands (a cold hearth, the unburied dead, a broken machine); done, it blesses; left too long, its temper turns.
+- A wild animal that walked with it may stay with the colony, marked and named, and the place it stood longest becomes one of its marks; those near share the memory.
+- Its light falls on the large portraits of colonists near it.
+
 ## The peoples' gifts from your mods
 
 *7 December 2026, version 0.447.1*
