@@ -101,4 +101,42 @@
     </lines>
   </ColonyCouncil.FlavorPoolDef>
 
+  <!-- One of the colony's own dead mourned at their grave with a people (Peoples/After/PeopleMourn.cs): the one who was
+       closest to them says one sentence, [partner] their partner, [kin] their kin, [friend] a friend. {DEAD} the dead. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_MournClosest</defName>
+    <lines>
+      <plain>
+        <li>[partner] I still turn round to tell {DEAD} things.</li>
+        <li>[partner] {DEAD} would have hated all this fuss.</li>
+        <li>[partner] I don't know how to do any of this without {DEAD}.</li>
+        <li>[partner] The house is too quiet without {DEAD}.</li>
+        <li>[kin] {DEAD} was the best of our family.</li>
+        <li>[kin] I keep thinking of {DEAD} when we were small.</li>
+        <li>[kin] We'll look after each other now, the way {DEAD} would want.</li>
+        <li>[kin] I wish I'd said more to {DEAD} while I could.</li>
+        <li>[friend] {DEAD} was a good friend to me, and I'll miss them.</li>
+        <li>[friend] I owe {DEAD} more than I ever told them.</li>
+        <li>[friend] It doesn't feel right, standing here without {DEAD}.</li>
+        <li>[friend] {DEAD} always knew what to say at times like this.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- A second people mourning one of the colony's dead whom another people mourned with the colony lately
+       (Peoples/After/PeopleMourn.cs): their visitor says they know. {FACTION} the first people (not the speaker's own), {DEAD} the dead. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_MournSecond</defName>
+    <lines>
+      <plain>
+        <li>[second] We heard {FACTION} already came for {DEAD}; we'll stand with you too.</li>
+        <li>[second] {FACTION} were here for {DEAD} before us, and we're glad they came.</li>
+        <li>[second] I know {FACTION} mourned {DEAD} with you; let us do the same.</li>
+        <li>[second] Word reached us that {FACTION} came for {DEAD}, so we came as well.</li>
+        <li>[second] {FACTION} stood at {DEAD}'s grave already; we wanted to as well.</li>
+        <li>[second] {DEAD} had friends among {FACTION}, we hear, and among us too.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
 </Defs>

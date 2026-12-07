@@ -697,6 +697,8 @@ namespace ColonyCouncil
                 case PlayKind.Vigil:
                 {
                     h.ticks += delta;
+                    // At the grave of one of the colony's own: the closest's word, the lights, the candle, the bonded animal (Peoples/After/PeopleMourn.cs).
+                    if (h.ticks >= 300 && h.ticks - delta < 300 && p.hands.IndexOf(h) == 0) PeopleMourn.AtVigil(p);
                     // After dark, a low glow at the grave or the bed they keep watch by (Immersion/Glows.cs).
                     if (p.hands.IndexOf(h) == 0)
                     {

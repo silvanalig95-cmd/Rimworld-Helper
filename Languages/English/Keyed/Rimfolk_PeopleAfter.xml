@@ -20,6 +20,12 @@
   <CC_Memory_Deed_carriedOff_Many>let {COUNT} of their wounded be carried off to a sickhouse after the fight</CC_Memory_Deed_carriedOff_Many>
   <CC_Memory_Deed_laidToRest>let a bell-keeper lay one of their dead to rest</CC_Memory_Deed_laidToRest>
   <CC_Memory_Deed_laidToRest_Many>let a bell-keeper lay {COUNT} of their dead to rest</CC_Memory_Deed_laidToRest_Many>
+  <CC_Memory_Deed_sharedGrief>let them mourn one of its own dead with it</CC_Memory_Deed_sharedGrief>
+  <CC_Memory_Deed_sharedGrief_Name>let them mourn {NAME} with it</CC_Memory_Deed_sharedGrief_Name>
+  <CC_Memory_Deed_sharedGrief_Many>let them mourn its dead with it, {COUNT} times</CC_Memory_Deed_sharedGrief_Many>
+  <CC_Memory_Deed_felledGraveTree>cut down the tree they planted at one of its graves</CC_Memory_Deed_felledGraveTree>
+  <CC_Memory_Deed_felledGraveTree_Name>cut down the tree they planted at the grave of {NAME}</CC_Memory_Deed_felledGraveTree_Name>
+  <CC_Memory_Deed_felledGraveTree_Many>cut down the trees they planted at its graves, {COUNT} times</CC_Memory_Deed_felledGraveTree_Many>
 
   <!-- The answer sheet: a refusal's light note. -->
   <CC_After_Impact_Cold>{0} will remember being turned away, for a while</CC_After_Impact_Cold>
@@ -79,5 +85,14 @@
   <!-- A small hurt to one standing close to a people's work (HarmKinds.Onlook): {PAWN} the onlooker, {WORKER} the one at
        the work, {PART} where it landed. -->
   <CC_Onlook_Hurt_burn>{PAWN} stood too close while {WORKER} cut into the wreck, and a spark burned {PAWN_possessive} {PART}.</CC_Onlook_Hurt_burn>
+  <!-- When one of the colony dies (Peoples/After/PeopleMourn.cs): the Mossborn's tree at their grave, its inspect line, the
+       question before a cut order, and the message when it is felled. {FACTION} the people who planted it, {DEAD} the dead,
+       {PAWN} who cut it down. -->
+  <CC_Mourn_TheMossborn>the Mossborn</CC_Mourn_TheMossborn>
+  <CC_Mourn_TreeInspect>Planted by {FACTION} at the grave of {DEAD}.</CC_Mourn_TreeInspect>
+  <CC_Mourn_CutAsk>{FACTION} planted this tree at the grave of {DEAD}. Those who were close to {DEAD} will feel it if it is cut down, and {FACTION} will remember it.\n\nCut it down anyway?</CC_Mourn_CutAsk>
+  <CC_Mourn_TreeFelled>{PAWN} cut down the tree {FACTION} planted at the grave of {DEAD}. {FACTION} will remember it.</CC_Mourn_TreeFelled>
+  <CC_Mourn_TreeFelledFelt>Those who were close to {DEAD} take it hard.</CC_Mourn_TreeFelledFelt>
+
   <CC_Onlook_Hurt_bruise>{PAWN} stood too close while {WORKER} turned the carcass, and it rolled onto {PAWN_possessive} {PART}.</CC_Onlook_Hurt_bruise>
 </LanguageData>

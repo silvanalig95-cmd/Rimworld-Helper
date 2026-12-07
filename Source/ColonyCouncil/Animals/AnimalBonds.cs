@@ -445,8 +445,30 @@ namespace ColonyCouncil
             return false;
         }
 
+        /// <summary>
+        /// At a funeral for one of the colony (Peoples/After/PeopleMourn.cs): the animal bonded to the dead, on this map and
+        /// free, walks to the grave and lies by it a while, as its grief would take it there. False when there is none.
+        /// </summary>
+        internal static bool ComeToGrave(Pawn dead, Building_Grave grave)
+        {
+            var map = grave?.Map;
+            if (dead?.relations == null || map == null || AnimalNatureDefOf.Rimfolk_AnimalVigil == null) return false;
+            foreach (var r in dead.relations.DirectRelations)
+            {
+                var a = r.otherPawn;
+                if (r.def != PawnRelationDefOf.Bond || a == null || a.Dead || !a.Spawned || a.Map != map || a.RaceProps?.Animal != true || !AnimalTempers.Free(a)) continue;
+                if (!AnimalTempers.CellNear(a, grave.Position, 1, out var cell)) continue;
+                var job = AnimalTempers.Linger(AnimalNatureDefOf.Rimfolk_AnimalVigil, cell, grave, AnimalNatureMath.VigilTicks, dead);
+                a.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
+                if (a.CurJob != job) continue;
+                AnimalTempers.Noted(a, "CC_BondDid_Grave", dead.LabelShort.Named("OTHER"));
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>Who mourns the dead most here: a partner, else kin, else the one who thought best of them.</summary>
-        private static Pawn Mourner(Pawn dead, Map map)
+        internal static Pawn Mourner(Pawn dead, Map map)
         {
             var living = map.mapPawns.FreeColonistsSpawned.Where(p => People.HasInnerLife(p) && !p.DevelopmentalStage.Baby()).ToList();
             var partner = living.FirstOrDefault(p => p.relations != null && (p.relations.DirectRelationExists(PawnRelationDefOf.Spouse, dead) || p.relations.DirectRelationExists(PawnRelationDefOf.Lover, dead)

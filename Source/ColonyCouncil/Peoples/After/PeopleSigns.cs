@@ -139,6 +139,7 @@ namespace ColonyCouncil
             reports.Clear();
             gifts.Clear();
             PeopleOnlook.Forget();
+            PeopleMourn.Forget();
         }
 
         /// <summary>An answer given: its moment, if it has one, waits for its visitor at the place, or for the dark.</summary>
@@ -187,15 +188,18 @@ namespace ColonyCouncil
                 case PeopleAfterMath.MomentBell:
                     Bell(map, m.cell);
                     LookUp(map, m.cell, "CC_After_Watch_Bell");
+                    PeopleMourn.AtGrave(map, m.cell);
                     break;
                 case PeopleAfterMath.MomentRoll:
                     Lights(map, m.cell);
                     LookUp(map, m.cell, "CC_After_Watch_Roll");
+                    PeopleMourn.AtGrave(map, m.cell);
                     break;
                 case PeopleAfterMath.MomentTree:
                     Lights(map, m.cell);
                     if (!QWSweep.Soil(map, m.cell, 0.6f)) FleckMaker.ThrowDustPuff(m.cell, map, 0.6f);
                     LookUp(map, m.cell, "CC_After_Watch_Tree");
+                    PeopleMourn.AtGrave(map, m.cell);
                     break;
                 case PeopleAfterMath.MomentLantern:
                     Lamp(map, m.x.DrawPos);

@@ -217,6 +217,23 @@ namespace ColonyCouncil
         public static bool Rung(Map map, Vector3 at, int count = 2) => QuietWondersFx.On && map != null && Lights(map, at, count, 0.45f, true) > 0;
 
         /// <summary>
+        /// One of the colony's own dead mourned at their grave (Peoples/After/PeopleMourn.cs): memory lights rising from it in
+        /// the dead's own colour (their favourite, else their people's). False when nothing was shown.
+        /// </summary>
+        public static bool RememberedIn(Map map, Vector3 at, Color color, int count = 3)
+        {
+            if (!QuietWondersFx.On || map == null) return false;
+            int n = 0;
+            var c = new Color(color.r, color.g, color.b, GraveLight.a);
+            for (int i = 0; i < count; i++)
+            {
+                var o = Rand.InsideUnitCircle * 0.45f;
+                if (QuietWondersFx.Show(map, QWPMath.Memory, at + new Vector3(o.x, 0f, o.y), c)) n++;
+            }
+            return n > 0;
+        }
+
+        /// <summary>
         /// A candle's low glow at a grave after dark, or a torch's light (<paramref name="torch"/>; Immersion/Glows.cs):
         /// Quiet Wonders' soft glow, fainter than the game's since each lasts longer and two or three overlap; false when it
         /// isn't shown.

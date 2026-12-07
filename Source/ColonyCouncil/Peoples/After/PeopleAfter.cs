@@ -84,7 +84,10 @@ namespace ColonyCouncil
                 else if (a.deed != null)
                 {
                     string name = PeopleAfterMath.NamesVisitor(a.deed) ? x?.LabelShort
+                        : PeopleAfterMath.NamesDead(a.deed) ? hc.dead
                         : a.deed == "lentHands" && who == null ? hc.placeName : null;
+                    // A second people mourning the same dead knows the first came (Peoples/After/PeopleMourn.cs); read before this one is noted.
+                    if (a.deed == PeopleAfterMath.SharedGrief) PeopleMourn.Second(hc);
                     int count = a.deed == PeopleAfterMath.Nursed ? 1 + (hc.group?.Count(p => p != null && p != x) ?? 0) : 1;
                     int weight = PeopleAfterMath.WeightOf(a.deed);
                     if (Ours(who)) KinMemory.Name(FactionMemory.Note(f, a.deed, name, weight, count), who);
@@ -206,6 +209,7 @@ namespace ColonyCouncil
         public static void Hourly(int now)
         {
             if (welcomes.Count > 0) Welcomes(now);
+            PeopleMourn.Hourly(now);
             var mem = FactionMemory.On ? FactionMemory.Instance : null;
             var book = PeopleAfterBook.Instance;
             if (mem != null && book != null)
@@ -397,6 +401,9 @@ namespace ColonyCouncil
         public List<int> said = new List<int>();
         public int bookTold;
 
+        /// <summary>The trees the Mossborn planted at the colony's graves, the dead's trees (PeopleMourn; PeopleLateMath.TreeEntry), the newest PeopleLateMath.MaxDeadTrees.</summary>
+        public List<string> deadTrees = new List<string>();
+
         private static PeopleAfterBook cached;
         private static Game cachedGame;
 
@@ -436,7 +443,12 @@ namespace ColonyCouncil
             base.ExposeData();
             Scribe_Collections.Look(ref said, "said", LookMode.Value);
             Scribe_Values.Look(ref bookTold, "bookTold");
-            if (Scribe.mode == LoadSaveMode.PostLoadInit) said ??= new List<int>();
+            Scribe_Collections.Look(ref deadTrees, "deadTrees", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                said ??= new List<int>();
+                deadTrees ??= new List<string>();
+            }
         }
     }
 }

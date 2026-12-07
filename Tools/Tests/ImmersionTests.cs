@@ -259,7 +259,9 @@ public static class ImmersionTests
         // What the peoples remember (Peoples/After/PeopleAfter.cs): a refusal spoken of, a welcome after one, the order's book.
         "Rimfolk_Pool_AfterTurnedAway", "Rimfolk_Pool_AfterWelcomeBack", "Rimfolk_Pool_AfterOrderBook",
         // Onlookers at the peoples' work (Peoples/After/PeopleOnlook.cs).
-        "Rimfolk_Pool_Onlook"
+        "Rimfolk_Pool_Onlook",
+        // One of the colony mourned with a people (Peoples/After/PeopleMourn.cs).
+        "Rimfolk_Pool_MournClosest", "Rimfolk_Pool_MournSecond"
     };
 
     /// <summary>Spoken pools said so rarely (a record broken, a lightning rod struck) that a handful of lines is enough.</summary>

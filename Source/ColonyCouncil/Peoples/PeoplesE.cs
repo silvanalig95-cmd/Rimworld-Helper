@@ -731,6 +731,8 @@ namespace ColonyCouncil
             map ??= by?.Map;
             var p = PeoplesE.Sapling(map, c, PeoplesE.SaplingFor(map, c));
             if (p == null) return;
+            // The dead's tree from now on (Peoples/After/PeopleMourn.cs): named in its inspect line, asked about before a cut.
+            PeopleMourn.TreePlanted(p, by);
             Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PeoplesE_GraveTreePlanted".Translate((by?.LabelShort ?? "?").Named("PAWN")).Resolve(), new LookTargets(p),
                 MessageTypeDefOf.PositiveEvent);
         }

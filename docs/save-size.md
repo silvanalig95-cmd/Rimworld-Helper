@@ -7,7 +7,7 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 924; modelled: 924; growing without end: 0.
+Saved collections found: 925; modelled: 925; growing without end: 0.
 Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,543 KB** after two, **5,185 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
@@ -614,6 +614,7 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,543 KB** aft
 | `Missions/StoriesComponent.cs:missions` | missions 2 days after they end | window | 0 | 0 | 0 | 0.2 |
 | `Nature/WildBook.cs:pending` | WildMath.MaxPending: hunters waiting a few hours to come in on a herd's trail, per home map, empty most of the time | fixed | 4 | 4 | 4 | 0.2 |
 | `OldPowers/OldPowersBook.cs:group` | the pilgrims walking together, while they pass (five at most) | while | 5 | 5 | 5 | 0.2 |
+| `Peoples/After/PeopleAfter.cs:deadTrees` | the dead's trees the Mossborn planted at the colony's graves, PeopleLateMath.MaxDeadTrees kept | cap | 1 | 2 | 5 | 0.2 |
 | `Peoples/Events4/PeopleEvents4Book.cs:examined` | the colonists examined lately (an id and a day), twice the fellows kept | cap | 1 | 2 | 5 | 0.2 |
 | `Peoples/Events4/SummerSchool.cs:lessons` | their lessons counted, one a student, while the camp stands | fixed | 8 | 8 | 8 | 0.2 |
 | `Peoples/Events5/CircuitRing.cs:wins` | their wins, one a challenger, while the ring stands | fixed | 8 | 8 | 8 | 0.2 |

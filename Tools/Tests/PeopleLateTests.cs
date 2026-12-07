@@ -101,6 +101,55 @@ public static class PeopleLateTests
         string signs = code.First(f => f.Key.EndsWith("PeopleSigns.cs")).Value;
         C(signs.Contains("PeopleOnlook.Tick(now);") && signs.Contains("PeopleOnlook.Forget();"), "the onlookers ride the moments' pass and are forgotten with them");
 
+        // ================= Proposal 11: when one of ours dies =================
+
+        C(PeopleLateMath.Closeness(true, true, 100) == 3 && PeopleLateMath.Closeness(false, true, -50) == 2 && PeopleLateMath.Closeness(false, false, 20) == 1
+          && PeopleLateMath.Closeness(false, false, 19) == 0, "the closest: a partner, then kin, then a friend; a mere acquaintance says nothing");
+        C(PeopleLateMath.ClosestTag(3) == "partner" && PeopleLateMath.ClosestTag(2) == "kin" && PeopleLateMath.ClosestTag(1) == "friend" && PeopleLateMath.ClosestTag(0) == null,
+            "the closest's line by how close they were");
+        foreach (var tag in new[] { "partner", "kin", "friend" })
+            C(Tagged("Rimfolk_Pool_MournClosest", tag) && pools["Rimfolk_Pool_MournClosest"].Where(l => l.StartsWith("[" + tag + "]")).All(l => l.Contains("{DEAD}")),
+                $"the closest's lines for a {tag}, each naming the dead");
+        C(pools.TryGetValue("Rimfolk_Pool_MournSecond", out var second) && second.Count >= 6 && second.All(l => l.StartsWith("[second]") && l.Contains("{FACTION}") && l.Contains("{DEAD}")),
+            "a second people's line names the first people and the dead");
+        foreach (var ev in new[] { "BellFuneral", "BannerRoll", "MossGraveTree", "WardensLantern" })
+        {
+            var a0 = PeopleAfterMath.For(PeopleAfterMath.Prefix + ev, 0);
+            var a1 = PeopleAfterMath.For(PeopleAfterMath.Prefix + ev, 1);
+            var a2 = PeopleAfterMath.For(PeopleAfterMath.Prefix + ev, 2);
+            C(a0?.deed == PeopleAfterMath.SharedGrief && a1?.deed == PeopleAfterMath.SharedGrief && a2 != null && a2.cold, $"{ev}: the people note the grief shared, named for the dead; a refusal stays cold");
+        }
+        C(PeopleAfterMath.NamesDead(PeopleAfterMath.SharedGrief) && !PeopleAfterMath.NamesVisitor(PeopleAfterMath.SharedGrief) && PeopleAfterMath.WeightOf(PeopleAfterMath.SharedGrief) <= PeopleAfterMath.MaxGateWeight,
+            "the grief shared names the dead, not the visitor, under a debt's size");
+        foreach (var k in new[] { "sharedGrief", "felledGraveTree" })
+            C(keyed.ContainsKey("CC_Memory_Deed_" + k) && keyed.ContainsKey("CC_Memory_Deed_" + k + "_Name") && keyed.ContainsKey("CC_Memory_Deed_" + k + "_Many"), $"the deed '{k}' has its words");
+        string fm = code.First(f => f.Key.EndsWith(Path.Combine("World", "FactionMemory.cs"))).Value;
+        C(fm.Contains("[\"sharedGrief\"] = K(DeedSide.Favor, 4)") && fm.Contains("[\"felledGraveTree\"] = K(DeedSide.Wrong, 4"), "the grief shared a small favour, the felled tree a small wrong");
+        C(PeopleLateMath.SecondWithinDays >= 15 && PeopleLateMath.SecondAfterTicks < PeopleLateMath.HourTicks && PeopleLateMath.MournedAgainHours >= 6 && PeopleLateMath.CandleHours >= 12,
+            "a second people within the season or two, said soon after; one funeral shown once; the candle through the night");
+        var trees = new List<string>();
+        for (int i = 0; i < 20; i++) PeopleLateMath.KeepTree(trees, PeopleLateMath.TreeEntry(100 + i, 500 + i, "Bo|b", 7));
+        PeopleLateMath.KeepTree(trees, PeopleLateMath.TreeEntry(119, 600, "Ann", 8));
+        C(trees.Count == PeopleLateMath.MaxDeadTrees && PeopleLateMath.TreeOf(trees, 100) == null && PeopleLateMath.TreeOf(trees, 119) == trees.Last()
+          && PeopleLateMath.ParseTree(trees.Last(), out int tid, out int did, out string dn, out int fid) && tid == 119 && did == 600 && dn == "Ann" && fid == 8
+          && PeopleLateMath.ParseTree(trees[0], out _, out _, out string dn2, out _) && dn2 == "Bo/b" && !PeopleLateMath.ParseTree("x|1", out _, out _, out _, out _),
+            "the dead's trees kept by id, the newest twelve, the same tree replaced, a name with a bar made safe");
+        string mourn = code.First(f => f.Key.EndsWith("PeopleMourn.cs")).Value;
+        C(mourn.Contains("if (!QWPeople.RememberedIn(map, at, color) && lightsHere) FleckMaker.ThrowLightningGlow") && mourn.Contains("VisualTouches.Candle(map, g.Position")
+          && mourn.Contains("AnimalBonds.ComeToGrave(dead, g)"), "at the grave: lights in the dead's colour (the game's glow without Quiet Wonders), a candle from dusk, the bonded animal");
+        C(mourn.Contains("typeof(Designator_PlantsCut)") && mourn.Contains("typeof(Designator_PlantsHarvestWood)") && mourn.Contains("Dialog_MessageBox.CreateConfirmation")
+          && mourn.Contains("typeof(Plant), nameof(Plant.GetInspectString)") && mourn.Contains("typeof(Plant), nameof(Plant.PlantCollected)"),
+            "the dead's tree: its inspect line, a cut or chop order asks first, its felling noticed");
+        C(mourn.Contains("FactionMemory.Note(f, FelledKind, deadName, PeopleLateMath.FelledWeight)") && mourn.Contains("CouncilGameComponent.GiveThought(p, thought)") && mourn.Contains("Notify.Message("),
+            "felling it: the Mossborn remember, the dead's friends feel it, a message says so");
+        C(code.First(f => f.Key.EndsWith("PlayGroups.cs")).Value.Contains("PeopleMourn.AtVigil(p)") && signs.Split("PeopleMourn.AtGrave(map, m.cell);").Length == 4
+          && code.First(f => f.Key.EndsWith(Path.Combine("Peoples", "PeoplesE.cs"))).Value.Contains("PeopleMourn.TreePlanted(p, by);")
+          && code.First(f => f.Key.EndsWith(Path.Combine("After", "PeopleAfter.cs"))).Value.Contains("PeopleMourn.Second(hc)"),
+            "the hooks: the vigil, the bell, the Roll and the tree at a grave, the tree planted, the answer");
+        C(keyed.TryGetValue("CC_Mourn_CutAsk", out var ask) && ask.Contains("{FACTION}") && ask.Contains("{DEAD}") && keyed.ContainsKey("CC_Mourn_TreeInspect") && keyed.ContainsKey("CC_Mourn_TreeFelled"),
+            "the tree's words");
+        C(defs.SelectMany(d => d.Elements("ThoughtDef")).Any(t => t.Element("defName")?.Value == "Rimfolk_Mourn_TreeFelled"), "the thought of the dead's friends");
+
         return n;
     }
 

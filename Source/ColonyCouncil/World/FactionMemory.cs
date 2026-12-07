@@ -245,6 +245,10 @@ namespace ColonyCouncil
             ["letCarry"] = K(DeedSide.Favor, 5, 30f, 9),
             ["carriedOff"] = K(DeedSide.Favor, 6, 3f, 9),
             ["laidToRest"] = K(DeedSide.Favor, 5, 3f, 9),
+            // One of the colony's own dead mourned with them (proposal 11: the bell-keeper's funeral, the Roll, the Mossborn's
+            // tree, the Wardens' lantern), named for the dead; and the tree they planted at a grave cut down by the colony.
+            ["sharedGrief"] = K(DeedSide.Favor, 4),
+            ["felledGraveTree"] = K(DeedSide.Wrong, 4, 2f, 9),
             ["turnedAway"] = new DeedKind { side = DeedSide.Wrong, weight = 2, slight = true },
             // The colony's wrongs.
             ["robbed"] = K(DeedSide.Wrong, 20, 2f),

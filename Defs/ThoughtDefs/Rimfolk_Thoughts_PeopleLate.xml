@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The tree the Mossborn planted at the grave of one of the colony was cut down by the colony (Peoples/After/PeopleMourn.cs,
+       the player's answer to proposal 11): felt by those who were close to the dead (partner, kin, a friend). -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_Mourn_TreeFelled</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>a grave's tree cut down</label><description>The Mossborn planted a tree at the grave of someone I was close to, and we cut it down.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

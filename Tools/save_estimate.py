@@ -1021,6 +1021,10 @@ MODEL = {
     # PeopleAfterMath.MaxSaid kept.
     "Peoples/After/PeopleAfter.cs:said": ("cap", (const("Peoples/After/PeopleAfterMath.cs", "MaxSaid", 24), 1 / 15), 20,
                                           "the refusals a later visitor has spoken of, PeopleAfterMath.MaxSaid kept, let go of with the note"),
+    # When one of ours dies (Peoples/After/PeopleMourn.cs): the trees the Mossborn planted at the colony's graves, the
+    # dead's trees, a few a year at most, PeopleLateMath.MaxDeadTrees kept.
+    "Peoples/After/PeopleAfter.cs:deadTrees": ("cap", (const("Peoples/After/PeopleLateMath.cs", "MaxDeadTrees", 12), 1 / 60), 40,
+                                               "the dead's trees the Mossborn planted at the colony's graves, PeopleLateMath.MaxDeadTrees kept"),
     "Peoples/Events3/RoadGang.cs:road": ("fixed", 600, V, "the road gang's road, two wide across the map, while its camp stands"),
     "Peoples/Events3/RoadGang.cs:spur": ("fixed", 60, V, "the spur from the colony's gate to the road, while the road gang's camp stands"),
     "Peoples/Events3/FieldSickhouse.cs:patients": ("fixed", 6, 40, "the field sickhouse's patients, two to six, while its camp stands"),
