@@ -569,6 +569,10 @@ MODEL = {
                                          "per time: the events of its own kept to show beneath it, \"tick|stage|defName\" (counted under history)"),
     "Story/Times/TimesTracker.cs:seen": ("fixed", 13, D, "one per event subject at most, faded each day"),
     "Story/Times/TimesTracker.cs:leaning": ("fixed", 3, D, "the colony's leaning: gods, war, trade"),
+    # The colony's dead while a time runs (who, when, how, the people who killed them), so the time counts only its own:
+    # begun with each time, let go as it ends, at most TimesStoryMath.MaxDeaths (the oldest not its own let go first).
+    "Story/Times/TimesTracker.cs:deathLog": ("cap", (const("Story/Times/TimesStoryMath.cs", "MaxDeaths", 16), 0.05), 90,
+                                             "the colony's dead in the running time only, 16 at most, each its tick, name, how and killer's people"),
     "Scenarios/Scenarios.cs:events": ("fixed", 3, 40, "a scenario part's events"),
     "Scenarios/ScenarioParts.cs:days": ("fixed", 3, 150, "a scenario part's days, fixed by the scenario"),
     "Scenarios/ScenarioParts.cs:offices": ("fixed", 4, 40, "a scenario part's seats, fixed by the scenario"),

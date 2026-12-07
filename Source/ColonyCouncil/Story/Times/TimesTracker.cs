@@ -8,6 +8,24 @@ using Verse;
 
 namespace ColonyCouncil
 {
+    /// <summary>
+    /// One of the colony's people who died while a time ran: who, when, how (TimesStoryMath.DeathKinds) and the people who
+    /// killed them (their faction's load id, -1 for none), so the time counts only its own dead (TimesStoryMath.DeathFits).
+    /// </summary>
+    public class TimeDeath : IExposable
+    {
+        public int tick, faction = -1;
+        public string who, how;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref tick, "tick");
+            Scribe_Values.Look(ref who, "who");
+            Scribe_Values.Look(ref how, "how");
+            Scribe_Values.Look(ref faction, "faction", -1);
+        }
+    }
+
     /// <summary>One time the colony went through: which, when, how it ended, and the people it was about.</summary>
     public class TimeRecord : IExposable
     {
@@ -129,6 +147,13 @@ namespace ColonyCouncil
         public int deathsAt = -1, raidsAt = -1, goodwillAt;
         /// <summary>A time loaded from an older save, to read what happened from the load on once the game is up (not saved).</summary>
         [Unsaved] private bool tallyFromLoad;
+        /// <summary>
+        /// The colony's people who died while the time ran, who, when and how (TimesStoryMath.MaxDeaths at most), begun with
+        /// each time and let go as it ends: its turn and its ending count only those that were its own. A time from a save
+        /// before the log (deathLogged false) counts every death from how it began (deathsAt), as 0.449 did.
+        /// </summary>
+        public List<TimeDeath> deathLog = new List<TimeDeath>();
+        public bool deathLogged;
         /// <summary>Hard times in a row (TimesStoryMath.BadRun), the last time's cause and how its story ended: what the next follows from.</summary>
         public int badRun;
         public string lastVariant, lastOutcome;
@@ -349,7 +374,7 @@ namespace ColonyCouncil
             try
             {
                 var rec = Find.StoryWatcher?.statsRecord;
-                t.deaths = TimesStoryMath.Since(deathsAt, rec?.colonistsKilled ?? 0);
+                t.deaths = deathLogged ? OwnDeaths() : TimesStoryMath.Since(deathsAt, rec?.colonistsKilled ?? 0);
                 t.raids = TimesStoryMath.Since(raidsAt, rec?.numRaidsEnemy ?? 0);
                 t.goodwill = people != null && !people.defeated && !people.IsPlayer ? people.PlayerGoodwill - goodwillAt : 0;
                 foreach (var map in Homes.All)
@@ -377,6 +402,109 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("the times: what happened", e);
             }
             return t;
+        }
+
+        // ================= The time's own dead =================
+
+        /// <summary>A time runs that keeps its dead (not one from a save before the log).</summary>
+        public bool KeepsDead => current != null && deathLogged;
+
+        /// <summary>One of the colony's people died while the time ran (Patch_Times_Death): kept, the oldest not its own let go first when the log is full.</summary>
+        public void NoteDeath(TimeDeath d)
+        {
+            if (d == null || d.how == null || !KeepsDead) return;
+            deathLog.Add(d);
+            while (deathLog.Count > TimesStoryMath.MaxDeaths)
+                deathLog.RemoveAt(TimesStoryMath.DropAt(deathLog.Select(OwnDeath).ToList()));
+        }
+
+        private bool OwnDeath(TimeDeath d) => d != null && TimesStoryMath.DeathFits(current, d.how, d.faction, people?.loadID ?? -1);
+
+        /// <summary>The colony's people who died of the time since it began.</summary>
+        private int OwnDeaths()
+        {
+            int n = 0;
+            foreach (var d in deathLog)
+                if (d != null && d.tick >= startTick && OwnDeath(d))
+                    n++;
+            return n;
+        }
+
+        /// <summary>
+        /// How one of the colony's people died, read just before the death: what killed them (a people's fighters, turrets or
+        /// traps, an animal, a machine, something strange, what fell from the sky), else what they died of (a sickness,
+        /// hunger, the cold, the heat, a fire). One who bled out or died of a wound is put to whoever dealt the newest wound
+        /// the game's battle log still holds (a raider who downed them, a beast that mauled them).
+        /// </summary>
+        public static TimeDeath DeathOf(Pawn p, DamageInfo? dinfo, Hediff culprit)
+        {
+            var d = new TimeDeath { tick = Now, who = p?.LabelShort };
+            Thing by = dinfo?.Instigator;
+            if (by == null && !dinfo.HasValue && (culprit is Hediff_Injury || culprit?.def == HediffDefOf.BloodLoss)) by = Wounder(p);
+            if (by != null)
+            {
+                d.how = KillerKind(by, out d.faction);
+                if (d.how != null) return d;
+            }
+            d.faction = -1;
+            var damage = dinfo?.Def;
+            if (damage != null)
+            {
+                if (damage == DamageDefOf.Flame || damage == DamageDefOf.Burn) d.how = TimesStoryMath.DeathFire;
+                // Crushed or blown apart with nobody behind it: a skyfaller's impact, a falling roof.
+                else if (damage == DamageDefOf.Crush || damage == DamageDefOf.Bomb) d.how = TimesStoryMath.DeathFalling;
+                else d.how = TimesStoryMath.DeathOther;
+                return d;
+            }
+            var h = culprit?.def;
+            if (h == null) d.how = TimesStoryMath.DeathOther;
+            else if (h == HediffDefOf.Malnutrition) d.how = TimesStoryMath.DeathHunger;
+            else if (h == HediffDefOf.Hypothermia) d.how = TimesStoryMath.DeathCold;
+            else if (h == HediffDefOf.Heatstroke) d.how = TimesStoryMath.DeathHeat;
+            else if (h.makesSickThought && !h.isInfection) d.how = TimesStoryMath.DeathSickness;
+            else d.how = TimesStoryMath.DeathOther;
+            return d;
+        }
+
+        /// <summary>What a killer was (and its people, -1 for none or the colony's own); null for a thing of no people (then the damage says).</summary>
+        private static string KillerKind(Thing by, out int faction)
+        {
+            faction = by.Faction != null && !by.Faction.IsPlayer ? by.Faction.loadID : -1;
+            if (by is Pawn k && k.RaceProps != null)
+            {
+                if (k.RaceProps.IsMechanoid) return TimesStoryMath.DeathMech;
+                if (k.RaceProps.IsAnomalyEntity) return TimesStoryMath.DeathStrange;
+                if (k.RaceProps.Animal) return TimesStoryMath.DeathAnimal;
+                return faction >= 0 ? TimesStoryMath.DeathPeople : TimesStoryMath.DeathOther;
+            }
+            if (by is Skyfaller)
+            {
+                faction = -1;
+                return TimesStoryMath.DeathFalling;
+            }
+            return faction >= 0 ? TimesStoryMath.DeathPeople : null;
+        }
+
+        /// <summary>Whoever dealt the newest of a pawn's wounds the battle log still holds, of no people or another's than the colony's; null for none.</summary>
+        private static Thing Wounder(Pawn p)
+        {
+            var hediffs = p?.health?.hediffSet?.hediffs;
+            if (hediffs == null) return null;
+            Thing by = null;
+            int age = int.MaxValue;
+            foreach (var h in hediffs)
+            {
+                var log = h is Hediff_Injury && h.ageTicks < age ? h.combatLogEntry?.Target : null;
+                if (log == null) continue;
+                foreach (var c in log.GetConcerns())
+                    if (c != null && c != p && (c.Faction == null || !c.Faction.IsPlayer))
+                    {
+                        by = c;
+                        age = h.ageTicks;
+                        break;
+                    }
+            }
+            return by;
         }
 
         /// <summary>The world's ends of a stage that hold now (only those it can end by).</summary>
@@ -643,6 +771,8 @@ namespace ColonyCouncil
             length = TimesStoryMath.Length(v, Rand.Value);
             cause = TimesCauses.Name(v?.cause, home, ref people);
             TallyFromNow();
+            deathLog.Clear();
+            deathLogged = true;
             turnTick = -1;
             turn = outcome = null;
             picture = v?.picture.NullOrEmpty() == false ? v.picture : null;
@@ -661,11 +791,16 @@ namespace ColonyCouncil
                             + (followed != null ? ", after " + followed : "") + ".");
         }
 
-        /// <summary>Its cause: each of the time's variants weighed by its reasons in the save (TimesCauses), the one the last time named more.</summary>
+        /// <summary>
+        /// Its cause: of the time's variants whose reason holds now (the one their words claim, TimesStoryMath.ReasonHolds),
+        /// each weighed by its reasons in the save (TimesCauses), the one the last time named more. None whose reason holds:
+        /// the time is its plain form.
+        /// </summary>
         private TimeVariant ChooseVariant(TimesDef d, Map home, string named)
         {
             if (d?.variants == null || d.variants.Count == 0) return null;
             var signals = TimesCauses.Signals(this, home, people);
+            var seasons = TimesCauses.Seasons(home);
             var kinds = new HashSet<string>();
             var ws = WorldSituations.Instance;
             if (ws != null)
@@ -676,7 +811,7 @@ namespace ColonyCouncil
             bool hard = home != null && (home.mapTemperature.SeasonalTemp <= -8f || home.mapTemperature.SeasonalTemp >= 35f);
             var scored = new List<(string, float)>();
             foreach (var v in d.variants)
-                if (v != null && ModsFit(v.mods))
+                if (v != null && ModsFit(v.mods) && TimesStoryMath.ReasonHolds(v, signals, seasons, kinds))
                     scored.Add((v.key, TimesStoryMath.VariantScore(v, quarter, hard, kinds, signals, named)));
             return d.Variant(TimesStoryMath.ChooseVariant(scored, Rand.Value));
         }
@@ -724,6 +859,8 @@ namespace ColonyCouncil
             lastVariant = variant;
             lastOutcome = outcome;
             badRun = TimesStoryMath.BadRun(badRun, current);
+            deathLog.Clear();
+            deathLogged = false;
             variant = cause = followed = turn = outcome = null;
             turnTick = -1;
             length = 1f;
@@ -812,7 +949,8 @@ namespace ColonyCouncil
                               + (followed != null ? ", came of " + followed : "") + "; turning point " + (turnTick >= 0 ? Days(now - turnTick).ToString("0.0") + " days ago, " + turn : "not yet")
                               + (outcome != null ? "; ended " + outcome : "") + ".");
                 var tally = Tally();
-                sb.AppendLine("  Since it began: " + tally.deaths + " of ours dead, " + tally.raids + " raids, goodwill " + tally.goodwill.ToStringWithSign() + ", " + tally.sick + " sick, "
+                sb.AppendLine("  Since it began: " + tally.deaths + " of ours dead of it (" + (deathLogged ? deathLog.Count + " dead kept: "
+                                  + string.Join(", ", deathLog.Select(x => x.who + " " + x.how)) : "every death counted, an older save's") + "), " + tally.raids + " raids, goodwill " + tally.goodwill.ToStringWithSign() + ", " + tally.sick + " sick, "
                               + tally.raging + " homes with beasts raging, " + (tally.fed ? "fed" : "short of food") + ", " + tally.answers + " prayers and offerings, " + tally.kind
                               + " good turns, " + tally.traded + " trades.");
                 sb.AppendLine("  People say: " + Times.Line(out _));
@@ -876,6 +1014,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref deathsAt, "deathsAt", -1, true);
             Scribe_Values.Look(ref raidsAt, "raidsAt", -1, true);
             Scribe_Values.Look(ref goodwillAt, "goodwillAt");
+            Scribe_Collections.Look(ref deathLog, "deathLog", LookMode.Deep);
+            Scribe_Values.Look(ref deathLogged, "deathLogged");
             Scribe_Values.Look(ref badRun, "badRun");
             Scribe_Values.Look(ref lastVariant, "lastVariant");
             Scribe_Values.Look(ref lastOutcome, "lastOutcome");
@@ -891,6 +1031,14 @@ namespace ColonyCouncil
                 {
                     current = null;
                     stage = -1;
+                }
+                // The time's dead: none kept in a save before the log (its time counts every death from how it began).
+                deathLog ??= new List<TimeDeath>();
+                deathLog.RemoveAll(d => d == null || d.how == null);
+                if (current == null)
+                {
+                    deathLog.Clear();
+                    deathLogged = false;
                 }
                 // A cause the time no longer has (a def changed): its plain form.
                 if (variant != null && Variant == null) variant = null;

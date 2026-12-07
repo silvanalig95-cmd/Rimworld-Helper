@@ -32,7 +32,7 @@
         <li>[time:war:turned] Whatever {PEOPLE} send at us next, we have to hold.</li>
         <li>[time:war:end:peace] We have peace with {PEOPLE} now, and I hope it holds.</li>
         <li>[time:war:end:beaten] {PEOPLE} are beaten, and I hope that's the last we see of their war bands.</li>
-        <li>[time:war:end:stopped] The raids from {PEOPLE} have stopped, and we didn't lose anyone.</li>
+        <li>[time:war:end:stopped] The raids from {PEOPLE} have stopped, and we didn't lose anyone to them.</li>
         <li>[time:war:end:feud] It's quiet with {PEOPLE} for now, but nothing's settled between us.</li>
 
         <!-- ================= Sickness ================= -->
@@ -71,7 +71,7 @@
         <li>[time:beasts:fire,time:beasts:after] I hope the land the fire burned grows back soon.</li>
         <li>[time:beasts:turned] The beasts are at their boldest now, so nobody goes out alone.</li>
         <li>[time:beasts:turned] This is the worst of it with the animals, I'm sure of it.</li>
-        <li>[time:beasts:end:movedon] The animals have calmed down, and we didn't lose anyone.</li>
+        <li>[time:beasts:end:movedon] The animals have calmed down, and we didn't lose anyone to them.</li>
         <li>[time:beasts:end:costly] The animals have calmed down, but we lost people to them.</li>
         <li>[time:beasts:end:onestays] There are still dangerous animals about, so keep your eyes open.</li>
 

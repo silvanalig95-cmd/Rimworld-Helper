@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 921; modelled: 921; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,579 KB** after a year, **4,538 KB** after two, **5,176 KB** after five.
+Saved collections found: 922; modelled: 922; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,579 KB** after a year, **4,539 KB** after two, **5,177 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -318,6 +318,7 @@ Rimfolk's part of the save, roughly: **3,579 KB** after a year, **4,538 KB** aft
 | `Animals/AnimalPowers.cs:omens` | the omen animals alive: one in 20 days at most, AnimalPowersMath.MaxOmenRecords kept | cap | 3 | 6 | 6 | 1.4 |
 | `Beasts/BeastBook.cs:flights` | beast nemeses that fled hurt: one while it is away or back, dropped when its nemesis ends, BeastsMath.MaxFlights at most | cap | 2 | 4 | 9 | 1.4 |
 | `World/Notables.cs:losses` | deaths among the neighbours the colony knows of, 30 days, 12 at most | fixed | 12 | 12 | 12 | 1.4 |
+| `Story/Times/TimesTracker.cs:deathLog` | the colony's dead in the running time only, 16 at most, each its tick, name, how and killer's people | cap | 3 | 6 | 15 | 1.3 |
 | `Beasts/BeastBook.cs:oaths` | oaths sworn against a beast that killed or maimed: a few a year, BeastsMath.MaxOaths kept, the ended going first | cap | 1 | 2 | 6 | 1.3 |
 | `Gods/Among/GodsAmongBook.cs:deadHeld` | the god each of the colony's dead held, kept five days for their eulogy, GodsAmongBook.MaxDeadHeld | cap | 3 | 6 | 12 | 1.3 |
 | `Services/ServiceBook.cs:stays` | the enemy groups on each home's land while they stay, BountyMath.MaxStays a home at most, let go when they are gone | cap | 8 | 8 | 8 | 1.2 |

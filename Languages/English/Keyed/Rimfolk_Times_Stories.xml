@@ -105,7 +105,7 @@
   <CC_Times_End_war_beaten_Pill>{PEOPLE} beaten</CC_Times_End_war_beaten_Pill>
   <CC_Times_End_war_beaten_Tell>{PEOPLE} are beaten, and their war on the colony is over.</CC_Times_End_war_beaten_Tell>
   <CC_Times_End_war_stopped_Pill>The fighting stopped</CC_Times_End_war_stopped_Pill>
-  <CC_Times_End_war_stopped_Tell>The raids from {PEOPLE} have stopped for now, and the colony came through without losing anyone.</CC_Times_End_war_stopped_Tell>
+  <CC_Times_End_war_stopped_Tell>The raids from {PEOPLE} have stopped for now, and the colony came through without losing anyone to them.</CC_Times_End_war_stopped_Tell>
   <CC_Times_End_war_feud_Pill>A feud with {PEOPLE}</CC_Times_End_war_feud_Pill>
   <CC_Times_End_war_feud_Tell>The fighting with {PEOPLE} has died down, but nothing is settled between them and the colony.</CC_Times_End_war_feud_Tell>
 
@@ -171,7 +171,7 @@
   <CC_Times_TurnHow_sickness_held>The colony has kept it from spreading among its own.</CC_Times_TurnHow_sickness_held>
   <CC_Times_TurnHow_sickness_hurt>Several in the colony are sick, or worse.</CC_Times_TurnHow_sickness_hurt>
   <CC_Times_End_sickness_burnedout_Pill>The sickness passed</CC_Times_End_sickness_burnedout_Pill>
-  <CC_Times_End_sickness_burnedout_Tell>The sickness has run its course, and nobody in the colony died while it lasted.</CC_Times_End_sickness_burnedout_Tell>
+  <CC_Times_End_sickness_burnedout_Tell>The sickness has run its course, and nobody in the colony died of it.</CC_Times_End_sickness_burnedout_Tell>
   <CC_Times_End_sickness_scar_Pill>The sickness left scars</CC_Times_End_sickness_scar_Pill>
   <CC_Times_End_sickness_scar_Tell>The sickness is passing, but it took its toll on the colony.</CC_Times_End_sickness_scar_Tell>
 
@@ -229,7 +229,7 @@
   <CC_Times_TurnHow_beasts_held>The colony has kept them off so far.</CC_Times_TurnHow_beasts_held>
   <CC_Times_TurnHow_beasts_hurt>The beasts have reached the colony.</CC_Times_TurnHow_beasts_hurt>
   <CC_Times_End_beasts_movedon_Pill>The beasts calmed</CC_Times_End_beasts_movedon_Pill>
-  <CC_Times_End_beasts_movedon_Tell>The animals have calmed down, and nobody in the colony was killed while it lasted.</CC_Times_End_beasts_movedon_Tell>
+  <CC_Times_End_beasts_movedon_Tell>The animals have calmed down, and nobody in the colony was killed by them.</CC_Times_End_beasts_movedon_Tell>
   <CC_Times_End_beasts_costly_Pill>The beasts cost lives</CC_Times_End_beasts_costly_Pill>
   <CC_Times_End_beasts_costly_Tell>The animals have calmed down, but the colony lost people while it lasted.</CC_Times_End_beasts_costly_Tell>
   <CC_Times_End_beasts_onestays_Pill>Beasts still about</CC_Times_End_beasts_onestays_Pill>
