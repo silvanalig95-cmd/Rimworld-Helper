@@ -320,7 +320,7 @@ public static class TimesTests
             return new TimeVariant
             {
                 key = (string)li.Element("key")!, weight = F("weight", 1f), seasons = L("seasons"), season = F("season", 1.5f), hardSeason = F("hardSeason", 0f),
-                situationKinds = L("situationKinds"), situation = F("situation", 2f), signals = L("signals"), signal = F("signal", 3f),
+                situationKinds = L("situationKinds"), situation = F("situation", 2f), signals = L("signals"), signal = F("signal", 3f), needs = L("needs"),
                 subjects = li.Element("subjects")?.Elements("li").Select(x => new TimeSubjectWeight { subject = (string)x.Element("subject")!, weight = float.Parse((string)x.Element("weight")!, ci) }).ToList()
                            ?? new List<TimeSubjectWeight>(),
                 events = li.Element("events")?.Elements("li").Select(x => new TimeVariantEvent
@@ -364,16 +364,86 @@ public static class TimesTests
         C(variantsOf.Values.SelectMany(v => v).Count(v => v.sign != null) >= 5 && variantsOf[TimesMath.Beasts].Count(v => v.sign != null) >= 3,
             "causes with a sign on the map as they begin (a dead animal, trampled brush, smoke), most of them the beasts'");
 
-        // Each cause reachable, and the likeliest when its own reasons are there.
-        bool reach = true, likeliest = true;
+        // A cause comes only when the reason its words claim holds (the player's rule: what the words say happens is what the
+        // player sees): every cause has its condition, so a new one can't be added without one; "none" only where the words
+        // claim no reason.
+        var noReason = variantsOf.SelectMany(kv => kv.Value.Where(v => v.needs.Contains(TimesStoryMath.NoReason)).Select(v => kv.Key + ":" + v.key)).OrderBy(x => x).ToList();
+        var noCondition = variantsOf.SelectMany(kv => kv.Value.Where(v => v.needs.Count == 0 || !v.needs.All(TimesStoryMath.NeedValid)
+                                                                           || v.needs.Any(nd => nd.Split('+').Contains(TimesStoryMath.OwnSituation)) && v.situationKinds.Count == 0)
+                                                                .Select(v => kv.Key + ":" + v.key)).ToList();
+        C(noCondition.Count == 0 && noReason.SequenceEqual(new[] { "oldpowers:dead", "quiet:still" }),
+            "every cause has its condition, the reason its words claim (none only for the quiet time and the restless dead, whose words claim none): "
+            + string.Join(", ", noCondition.Concat(noReason)));
+        C(TimesStoryMath.NeedValid("winter+cold") && TimesStoryMath.NeedValid("event:rising") && TimesStoryMath.NeedValid("situation") && TimesStoryMath.NeedValid("none")
+          && !TimesStoryMath.NeedValid("none+cold") && !TimesStoryMath.NeedValid("event:") && !TimesStoryMath.NeedValid("snowstorm") && !TimesStoryMath.NeedValid("")
+          && !TimesStoryMath.NeedValid("cold+") && !TimesStoryMath.NeedValid(null!),
+            "a condition names only reasons the save can give: a signal, a season, a world event, its own world events, or none");
+        (HashSet<string> sig, HashSet<string> sea, HashSet<string> kinds) HeldFor(TimeVariant v, string need)
+        {
+            var sig = new HashSet<string>();
+            var sea = new HashSet<string>();
+            var kinds = new HashSet<string>();
+            foreach (var p in need.Split('+'))
+            {
+                if (p == TimesStoryMath.OwnSituation) kinds.Add(v.situationKinds[0]);
+                else if (p.StartsWith(TimesStoryMath.EventPrefix)) kinds.Add(p.Substring(TimesStoryMath.EventPrefix.Length));
+                else if (TimesMath.Seasons.Contains(p)) sea.Add(p);
+                else if (p != TimesStoryMath.NoReason) sig.Add(p);
+            }
+            return (sig, sea, kinds);
+        }
+        var nothing = new HashSet<string>();
+        bool holdsWhenHeld = true, never = true, reach = true;
+        var unreachable = new List<string>();
+        foreach (var kv in variantsOf)
+            foreach (var v in kv.Value)
+            {
+                never &= TimesStoryMath.ReasonHolds(v, nothing, nothing, nothing) == v.needs.Contains(TimesStoryMath.NoReason);
+                foreach (var need in v.needs)
+                {
+                    var (sig, sea, kinds) = HeldFor(v, need);
+                    holdsWhenHeld &= TimesStoryMath.ReasonHolds(v, sig, sea, kinds);
+                    // Reachable among the causes of its time whose reasons hold with it.
+                    var scored = kv.Value.Where(x => TimesStoryMath.ReasonHolds(x, sig, sea, kinds)).Select(x => (x.key, TimesStoryMath.VariantScore(x, 0, false, kinds, sig, null))).ToList();
+                    var got = new HashSet<string>();
+                    for (int i = 0; i <= 1000; i++) got.Add(TimesStoryMath.ChooseVariant(scored, i / 1000f));
+                    if (!got.Contains(v.key))
+                    {
+                        reach = false;
+                        unreachable.Add(kv.Key + ":" + v.key + " (" + need + ")");
+                    }
+                }
+            }
+        C(holdsWhenHeld && never, "a cause comes when its reason holds, and with no reason in the save never (but one whose words claim none)");
+        C(reach, "every cause can come when its reason holds: " + string.Join(", ", unreachable));
+        var wWinter = variantsOf[TimesMath.Weather].First(v => v.key == "winter");
+        var bWinter = variantsOf[TimesMath.Beasts].First(v => v.key == "winter");
+        var pHarvest = variantsOf[TimesMath.Plenty].First(v => v.key == "harvest");
+        var qMend = variantsOf[TimesMath.Quiet].First(v => v.key == "mending");
+        var hAfter = variantsOf[TimesMath.HardYears].First(v => v.key == "aftermath");
+        HashSet<string> Of(params string[] xs) => new HashSet<string>(xs);
+        C(!TimesStoryMath.ReasonHolds(wWinter, Of("cold"), Of("summer"), nothing) && TimesStoryMath.ReasonHolds(wWinter, Of("cold"), Of("autumn", "winter"), nothing)
+          && TimesStoryMath.ReasonHolds(wWinter, Of("frosts"), Of("autumn"), nothing) && !TimesStoryMath.ReasonHolds(wWinter, nothing, Of("winter"), nothing)
+          && TimesStoryMath.ReasonHolds(wWinter, nothing, Of("winter"), Of("ice")) && !TimesStoryMath.ReasonHolds(wWinter, nothing, Of("summer"), Of("ice"))
+          && !TimesStoryMath.ReasonHolds(bWinter, Of("cold", "frosts"), Of("summer"), nothing),
+            "winter came early and hard only in winter or the week before it, or with the weather's own record of frost; never in summer");
+        C(!TimesStoryMath.ReasonHolds(pHarvest, nothing, Of("summer"), Of("harvest")) && TimesStoryMath.ReasonHolds(pHarvest, Of("afterHard"), Of("summer"), nothing)
+          && !TimesStoryMath.ReasonHolds(pHarvest, Of("afterHard"), Of("winter"), nothing) && TimesStoryMath.ReasonHolds(pHarvest, Of("afterHard"), Of("winter"), Of("harvest"))
+          && !TimesStoryMath.ReasonHolds(qMend, nothing, nothing, nothing) && TimesStoryMath.ReasonHolds(qMend, Of("badRun"), nothing, nothing)
+          && !TimesStoryMath.ReasonHolds(hAfter, Of("theirDead"), nothing, nothing) && TimesStoryMath.ReasonHolds(hAfter, Of("afterWar"), nothing, nothing),
+            "after the hard times only after a hard time, a time to mend only after a run of them, the hard years after the war only after one");
+        C(!TimesStoryMath.ReasonHolds(new TimeVariant(), Of("cold"), Of("winter"), Of("ice")) && !TimesStoryMath.ReasonHolds(null, nothing, nothing, nothing)
+          && variantsOf.Where(kv => kv.Value.All(v => !v.needs.Contains(TimesStoryMath.NoReason))).All(kv => kv.Value.All(v => !TimesStoryMath.ReasonHolds(v, nothing, nothing, nothing)))
+          && TimesStoryMath.ChooseVariant(new List<(string, float)>(), 0.5f) == null
+          && tracker.Contains("TimesStoryMath.ReasonHolds(v, signals, seasons, kinds)") && tracker.Contains("var seasons = TimesCauses.Seasons(home);"),
+            "a time with no cause whose reason holds is its plain form; a cause with no condition never comes");
+
+        // The likeliest when its own reasons are there.
+        bool likeliest = true;
         var notLikeliest = new List<string>();
         foreach (var kv in variantsOf)
         {
             var vs = kv.Value;
-            var plainScores = vs.Select(v => (v.key, TimesStoryMath.VariantScore(v, 0, false, null, null, null))).ToList();
-            var got = new HashSet<string>();
-            for (int i = 0; i <= 1000; i++) got.Add(TimesStoryMath.ChooseVariant(plainScores, i / 1000f));
-            reach &= vs.All(v => got.Contains(v.key));
             foreach (var v in vs)
             {
                 int quarter = v.seasons.Count > 0 ? Array.IndexOf(TimesMath.Seasons, v.seasons[0]) : 0;
@@ -386,7 +456,6 @@ public static class TimesTests
                 }
             }
         }
-        C(reach, "every cause can come with no reason at all (by its own weight)");
         C(likeliest, "each cause is the likeliest of its time when its own reasons are in the save: " + string.Join(", ", notLikeliest));
         var mad = variantsOf[TimesMath.Beasts].First(v => v.key == "madness");
         C(TimesStoryMath.VariantScore(mad, 0, false, null, new[] { "madAnimal", "herdSick", "cold" }, null) == mad.weight + TimesStoryMath.MaxSignals * mad.signal
@@ -427,12 +496,56 @@ public static class TimesTests
         foreach (var k in TimesMath.Keys)
         {
             turnOk &= TimesStoryMath.TurnOutcome(k, new TimeTally { fed = true, answers = 2, traded = 1 }) == TimesStoryMath.Held;
-            if (k != TimesMath.Quiet && k != TimesMath.Signs && k != TimesMath.Plenty && k != TimesMath.Peoples)
+            if (k != TimesMath.Quiet && k != TimesMath.Signs && k != TimesMath.Plenty && k != TimesMath.Peoples && k != TimesMath.HardYears)
                 turnOk &= TimesStoryMath.TurnOutcome(k, new TimeTally { deaths = 1, fed = true, answers = 2, traded = 1 }) == TimesStoryMath.Hurt;
         }
         C(turnOk && TimesStoryMath.TurnOutcome(TimesMath.Sickness, new TimeTally { sick = 2 }) == TimesStoryMath.Hurt
           && TimesStoryMath.TurnOutcome(TimesMath.Beasts, new TimeTally { raging = 1 }) == TimesStoryMath.Hurt && TimesStoryMath.TurnOutcome(TimesMath.Signs, new TimeTally()) == TimesStoryMath.Hurt,
             "how the turn went, read from what happened: the colony held, or a death, the sick, the beasts on its land, the signs unanswered");
+        // The hard years' turn speaks of the stores only ("the colony is going short too"): short of food is hurt, a death with
+        // the stores full is not.
+        C(TimesStoryMath.TurnOutcome(TimesMath.HardYears, new TimeTally { deaths = 1, fed = true }) == TimesStoryMath.Held
+          && TimesStoryMath.TurnOutcome(TimesMath.HardYears, new TimeTally { fed = false }) == TimesStoryMath.Hurt,
+            "the hard years' turn reads the stores, as its words do");
+        // An older save's time (nothing kept of how it began, -1) reads none of the colony's dead before it; read from the load
+        // on in its early stage or its heart, no story at all once past its heart.
+        C(!TimesStoryMath.Kept(-1) && TimesStoryMath.Kept(0) && TimesStoryMath.Since(-1, 5) == 0 && TimesStoryMath.Since(3, 5) == 2 && TimesStoryMath.Since(5, 3) == 0
+          && TimesStoryMath.TallyFromLoad(0) && TimesStoryMath.TallyFromLoad(1) && !TimesStoryMath.TallyFromLoad(2) && !TimesStoryMath.TallyFromLoad(-1)
+          && TimesStoryMath.LoadedAt(3, false) == 3 && TimesStoryMath.LoadedAt(-1, true) == 0 && TimesStoryMath.LoadedAt(-1, false) == -1 && TimesStoryMath.LoadedAt(0, false) == 0,
+            "an older save's time never counts the colony's dead from before it as its own");
+        // The time's own dead: each time counts only the deaths its words speak of (the war's people, the beasts, the
+        // sickness, the cold and hunger, what fell); the rest count none.
+        string W = TimesMath.War;
+        C(TimesStoryMath.DeathFits(W, TimesStoryMath.DeathPeople, 7, 7) && TimesStoryMath.DeathFits(W, TimesStoryMath.DeathAnimal, 7, 7) && !TimesStoryMath.DeathFits(W, TimesStoryMath.DeathPeople, 8, 7)
+          && TimesStoryMath.DeathFits(W, TimesStoryMath.DeathPeople, 8, -1) && !TimesStoryMath.DeathFits(W, TimesStoryMath.DeathAnimal, -1, 7) && !TimesStoryMath.DeathFits(W, TimesStoryMath.DeathSickness, -1, 7)
+          && !TimesStoryMath.DeathFits(W, TimesStoryMath.DeathAnimal, 8, -1),
+            "a war's dead are those its people killed (any people's when it names none), never a death of sickness or a wild animal");
+        C(TimesStoryMath.DeathFits(TimesMath.Beasts, TimesStoryMath.DeathAnimal, -1, -1) && !TimesStoryMath.DeathFits(TimesMath.Beasts, TimesStoryMath.DeathAnimal, 7, -1)
+          && !TimesStoryMath.DeathFits(TimesMath.Beasts, TimesStoryMath.DeathPeople, 7, -1) && !TimesStoryMath.DeathFits(TimesMath.Beasts, TimesStoryMath.DeathSickness, -1, -1)
+          && TimesStoryMath.DeathFits(TimesMath.Sickness, TimesStoryMath.DeathSickness, -1, -1) && !TimesStoryMath.DeathFits(TimesMath.Sickness, TimesStoryMath.DeathPeople, 7, 7)
+          && TimesStoryMath.DeathFits(TimesMath.Weather, TimesStoryMath.DeathCold, -1, -1) && TimesStoryMath.DeathFits(TimesMath.Weather, TimesStoryMath.DeathHeat, -1, -1)
+          && TimesStoryMath.DeathFits(TimesMath.Weather, TimesStoryMath.DeathFire, -1, -1) && !TimesStoryMath.DeathFits(TimesMath.Weather, TimesStoryMath.DeathFire, 7, -1)
+          && TimesStoryMath.DeathFits(TimesMath.HardYears, TimesStoryMath.DeathHunger, -1, -1) && !TimesStoryMath.DeathFits(TimesMath.HardYears, TimesStoryMath.DeathAnimal, -1, -1)
+          && TimesStoryMath.DeathFits(TimesMath.OldPowers, TimesStoryMath.DeathStrange, -1, -1) && TimesStoryMath.DeathFits(TimesMath.OldPowers, TimesStoryMath.DeathMech, 3, -1)
+          && TimesStoryMath.DeathFits(TimesMath.Sky, TimesStoryMath.DeathFalling, -1, -1) && TimesStoryMath.DeathFits(TimesMath.Sky, TimesStoryMath.DeathMech, 3, -1)
+          && !TimesStoryMath.DeathFits(TimesMath.Sky, TimesStoryMath.DeathPeople, 7, -1),
+            "the beasts' dead by a wild animal, a sickness's of it, the weather's of cold, heat, hunger or a fire nobody set, the old powers' by the strange, the sky's by what fell");
+        C(new[] { TimesMath.Signs, TimesMath.Plenty, TimesMath.Peoples, TimesMath.Quiet, null }.All(k => TimesStoryMath.DeathKinds.All(h => !TimesStoryMath.DeathFits(k!, h, 7, 7)))
+          && TimesMath.Keys.All(k => !TimesStoryMath.DeathFits(k, TimesStoryMath.DeathOther, -1, -1)) && TimesStoryMath.DeathKinds.Distinct().Count() == TimesStoryMath.DeathKinds.Length,
+            "the times whose words speak of no dead count none, and a death of no known kind and no people is no time's");
+        C(TimesStoryMath.DropAt(new[] { true, false, true }) == 1 && TimesStoryMath.DropAt(new[] { true, true }) == 0 && TimesStoryMath.DropAt(new bool[0]) == 0 && TimesStoryMath.DropAt(null!) == 0
+          && TimesStoryMath.MaxDeaths >= 8 && TimesStoryMath.MaxDeaths <= 32,
+            "the log of the dead kept small, the oldest not the time's own let go first");
+        C(tracker.Contains("t.deaths = deathLogged ? OwnDeaths() : TimesStoryMath.Since(deathsAt, rec?.colonistsKilled ?? 0);")
+          && tracker.Contains("Scribe_Collections.Look(ref deathLog, \"deathLog\", LookMode.Deep);") && tracker.Contains("Scribe_Values.Look(ref deathLogged, \"deathLogged\");")
+          && Regex.Matches(tracker, @"deathLog\.Clear\(\);").Count >= 3 && patches.Contains("public static class Patch_Times_Death") && patches.Contains("|| !__instance.IsColonist) return;")
+          && patches.Contains("if (__state == null || __instance == null || !__instance.Dead) return;"),
+            "the dead kept with the time and let go as it ends; an older save's time counts every death from how it began; kept only once really dead");
+        // A cause names a town as rising or falling only as the region shows it (the same bounds as townsRising, townsFalling).
+        C(TimesStoryMath.FortuneFits(true, Fortune.Thriving) && TimesStoryMath.FortuneFits(true, Fortune.Flourishing) && !TimesStoryMath.FortuneFits(true, Fortune.Steady)
+          && !TimesStoryMath.FortuneFits(true, Fortune.Struggling) && TimesStoryMath.FortuneFits(false, Fortune.Poor) && TimesStoryMath.FortuneFits(false, Fortune.Struggling)
+          && !TimesStoryMath.FortuneFits(false, Fortune.Steady) && !TimesStoryMath.FortuneFits(false, Fortune.Flourishing),
+            "the rise of a town only names one thriving, the fall one poor; never a struggling town called rising");
 
         // Every storyline ends, each of its endings reachable, read from what happened.
         var rngE = new Random(11);

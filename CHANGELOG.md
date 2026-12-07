@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The times' reasons, corrected
+
+*7 December 2026, version 0.451.1*
+
+- A time's cause now comes only when its reason holds: a long winter only in or just before a cold winter, a good harvest only after a hard time that ended well, a war of vengeance only when the colony has killed some of that people in the last month. If no cause fits, the time comes in its plain form.
+- A time's turning point and ending now count only the deaths that belong to it, such as those killed by the warring people or by the sickness, and not every death in the colony while it lasted.
+- The dead animal found at the start of a starving winter is never one that bursts or starts a fire, and trampled brush no longer destroys anima grass, moss or plants you have not seen yet.
+- A time already running in a save from before 0.449.0 no longer counts every death since the colony began, which gave it false endings.
+- Hard years only say the colony is going short when its stores are low, and a town is only called rising or falling when its fortunes say so.
+- The History page no longer redoes its work while it is open.
+
 ## What follows the peoples' visits
 
 *7 December 2026, version 0.451.0*

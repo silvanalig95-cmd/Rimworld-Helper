@@ -12,10 +12,14 @@
        year, the old powers, the beasts and sickness are the ones the player cares about most (6 December 2026): they lean
        further (leanFar), so a narrow time reaches about a wide one's share. Each time has its causes (variants, the player,
        7 December 2026: "why certain things happen, and ... in what sequence and order"): what the save gives as its reason
-       (signals, the season, a world event), which of its events lean and at which stage (its own order: the first mad
-       animal early, the pack at the heart), how long its story runs, what is seen of it on the map as it begins (sign),
-       what it names (cause) and its picture. Its follows can name the cause the next time takes (variant) and lead on only
-       after a cause or an ending of this one (fromVariant, ending). Their words: Languages/English/Keyed/Rimfolk_Times_Stories.xml. -->
+       (signals, the season, a world event), what must hold for it to come at all (needs: the reason its words claim, so
+       "Winter came early and hard" never comes in summer; any one entry, its reasons joined by "+" all holding; a season
+       holds from a week before it begins; "situation" is one of its own world events; "none" for words that claim no
+       reason; with no cause whose reason holds the time is its plain form), which of its events lean and at which stage
+       (its own order: the first mad animal early, the pack at the heart), how long its story runs, what is seen of it on
+       the map as it begins (sign), what it names (cause) and its picture. Its follows can name the cause the next time
+       takes (variant) and lead on only after a cause or an ending of this one (fromVariant, ending). Their words:
+       Languages/English/Keyed/Rimfolk_Times_Stories.xml. -->
 
   <!-- ===================== A time of signs ===================== -->
 
@@ -54,6 +58,7 @@
       <li>
         <!-- Signs in the sky: a comet or an eclipse first, then the strangers and riddles people take for meant; after, the pilgrims home. -->
         <key>sky</key>
+        <needs><li>comet</li><li>skyLights</li></needs>
         <signals><li>comet</li><li>skyLights</li></signals>
         <subjects><li><subject>gods</subject><weight>0.6</weight></li><li><subject>faith</subject><weight>0.4</weight></li></subjects>
         <events>
@@ -72,6 +77,7 @@
       <li>
         <!-- Shared dreams: people dream of the same place first, then the watch and the offerings; after, the pilgrimage. -->
         <key>dreams</key>
+        <needs><li>dreams</li></needs>
         <signals><li>dreams</li></signals>
         <subjects><li><subject>gods</subject><weight>0.6</weight></li><li><subject>faith</subject><weight>0.4</weight></li></subjects>
         <events>
@@ -88,6 +94,7 @@
       <li>
         <!-- The land shows signs: a strange tree, an omen beast first, then the hurt beast and the bargains people take for a hand at work; after, the pilgrims to the place. -->
         <key>land</key>
+        <needs><li>landSigns</li></needs>
         <signals><li>landSigns</li><li>herdsMoving</li></signals>
         <subjects><li><subject>gods</subject><weight>0.6</weight></li><li><subject>faith</subject><weight>0.3</weight></li></subjects>
         <events>
@@ -159,6 +166,7 @@
       <li>
         <!-- The colony killed some of theirs: they come to avenge their dead. Raids from them first, then their war bands; after, the ransom, the apology or the mourners. -->
         <key>vengeance</key>
+        <needs><li>theirDead</li></needs>
         <signals><li>theirDead</li><li>raidedUs</li></signals>
         <subjects><li><subject>war</subject><weight>0.6</weight></li></subjects>
         <events>
@@ -179,6 +187,7 @@
       <li>
         <!-- Their land and the colony's meet: a quarrel over the ground between, near their town. Patrols and disputes first, then raids and ambushes; after, the peacemaker. -->
         <key>border</key>
+        <needs><li>near</li></needs>
         <signals><li>near</li></signals>
         <subjects><li><subject>war</subject><weight>0.6</weight></li></subjects>
         <events>
@@ -199,6 +208,7 @@
       <li>
         <!-- Hunger drives them: a bad year in their land. Demands and tribute first, then raids for food; after, relief and the old debts. -->
         <key>famine</key>
+        <needs><li>hunger</li></needs>
         <situationKinds><li>hunger</li><li>scarcity</li><li>drought</li><li>winterkill</li></situationKinds>
         <signals><li>hunger</li></signals>
         <subjects><li><subject>war</subject><weight>0.6</weight></li><li><subject>hunger</subject><weight>0.4</weight></li></subjects>
@@ -220,6 +230,7 @@
       <li>
         <!-- A new leader among them wants a name: sellswords and marching companies first, then the war band at the colony; after, the old soldiers and an old enemy's peace. -->
         <key>warlord</key>
+        <needs><li>newLeader</li></needs>
         <situationKinds><li>son</li><li>head</li><li>claims</li><li>levy</li><li>war</li></situationKinds>
         <signals><li>newLeader</li><li>warAbroad</li></signals>
         <subjects><li><subject>war</subject><weight>0.6</weight></li></subjects>
@@ -281,6 +292,7 @@
       <li>
         <!-- A comet's tail: the comet first, then the falling stones and star iron; after, the buyers. -->
         <key>meteors</key>
+        <needs><li>comet</li></needs>
         <situationKinds><li>comet</li><li>stars</li></situationKinds>
         <signals><li>comet</li><li>skyLights</li></signals>
         <subjects><li><subject>sky</subject><weight>0.6</weight></li></subjects>
@@ -300,6 +312,7 @@
       <li>
         <!-- A ship broke up above: a signal first, then the pieces, pods and cargo fall; after, the salvagers. -->
         <key>wreck</key>
+        <needs><li>wreck</li></needs>
         <situationKinds><li>wreck</li><li>orbit</li></situationKinds>
         <signals><li>wreck</li></signals>
         <subjects><li><subject>sky</subject><weight>0.6</weight></li></subjects>
@@ -320,6 +333,7 @@
       <li>
         <!-- A fight high above: a downed drone first, then the broken ships and what they carried; after, the salvage. -->
         <key>battle</key>
+        <needs><li>mechs</li><li>event:sky</li></needs>
         <situationKinds><li>sky</li></situationKinds>
         <signals><li>mechs</li><li>warAbroad</li></signals>
         <subjects><li><subject>sky</subject><weight>0.6</weight></li><li><subject>war</subject><weight>0.3</weight></li></subjects>
@@ -385,6 +399,7 @@
       <li>
         <!-- The harvest failed: blight, frost or drought in the fields first, then the stores run short; after, the first good harvest and the seed grain. -->
         <key>harvest</key>
+        <needs><li>blight</li><li>hunger</li><li>situation</li></needs>
         <seasons><li>summer</li><li>autumn</li></seasons>
         <season>1.5</season>
         <situationKinds><li>drought</li><li>winterkill</li><li>seedcorn</li></situationKinds>
@@ -407,6 +422,7 @@
       <li>
         <!-- The roads closed and trade dried up: no caravans first, then the shortages and the beggars; after, relief and a far market. -->
         <key>dearth</key>
+        <needs><li>noTrade</li></needs>
         <situationKinds><li>coin</li><li>embargo</li><li>rats</li></situationKinds>
         <signals><li>noTrade</li></signals>
         <subjects><li><subject>hunger</subject><weight>0.6</weight></li><li><subject>trade</subject><weight>0.3</weight></li></subjects>
@@ -426,6 +442,7 @@
       <li>
         <!-- The war left the land poor: burned farms first, then the hungry and the homeless; after, the rebuilding. -->
         <key>aftermath</key>
+        <needs><li>afterWar</li></needs>
         <signals><li>afterWar</li><li>theirDead</li></signals>
         <subjects><li><subject>hunger</subject><weight>0.6</weight></li><li><subject>peoples</subject><weight>0.2</weight></li></subjects>
         <events>
@@ -492,6 +509,7 @@
       <li>
         <!-- The cold and wet months bring the fevers and coughs: colds first, then the fever proper; after, those it mended. -->
         <key>season</key>
+        <needs><li>autumn+cool</li><li>winter+cool</li></needs>
         <seasons><li>autumn</li><li>winter</li></seasons>
         <season>2</season>
         <hardSeason>1.5</hardSeason>
@@ -512,6 +530,7 @@
       <li>
         <!-- A trading caravan brought it from a sick town: word of the sick town first, then the plague at home; after, the thanks and the former patients. -->
         <key>roads</key>
+        <needs><li>situation</li></needs>
         <situationKinds><li>sickness</li><li>dancing</li></situationKinds>
         <signals><li>caravan</li><li>sickRoads</li></signals>
         <subjects><li><subject>sickness</subject><weight>0.6</weight></li></subjects>
@@ -534,6 +553,7 @@
       <li>
         <!-- Bad water: a well gone foul or low. The water first, then the gut sicknesses; after, the well cleared. -->
         <key>well</key>
+        <needs><li>wells</li></needs>
         <situationKinds><li>wells</li><li>lowwater</li></situationKinds>
         <signals><li>wells</li><li>dryLand</li></signals>
         <subjects><li><subject>sickness</subject><weight>0.6</weight></li></subjects>
@@ -552,6 +572,7 @@
       <li>
         <!-- Sick people fleeing a town in trouble carry it: the sick strangers first, then the sickness among the colony; after, the debt repaid. -->
         <key>refugees</key>
+        <needs><li>refugees</li></needs>
         <situationKinds><li>exile</li><li>trek</li></situationKinds>
         <signals><li>refugees</li><li>townsFalling</li></signals>
         <subjects><li><subject>sickness</subject><weight>0.6</weight></li></subjects>
@@ -572,6 +593,7 @@
       <li>
         <!-- A sickness among the animals: a sick herd first (a dead one found at the edge of the land), then it reaches the colony's own; after, the animal doctor. -->
         <key>herds</key>
+        <needs><li>herdSick</li></needs>
         <signals><li>herdSick</li><li>madAnimal</li></signals>
         <subjects><li><subject>sickness</subject><weight>0.5</weight></li><li><subject>beasts</subject><weight>0.3</weight></li></subjects>
         <events>
@@ -637,6 +659,7 @@
       <li>
         <!-- A sickness among the animals turns them mad: one mad animal first, then the packs; it burns out once the sick ones are dead. -->
         <key>madness</key>
+        <needs><li>madAnimal</li><li>herdSick</li></needs>
         <signals><li>madAnimal</li><li>herdSick</li></signals>
         <subjects><li><subject>beasts</subject><weight>0.6</weight></li></subjects>
         <events>
@@ -657,6 +680,7 @@
       <li>
         <!-- A hard winter starves the predators: they take the herds first, then come for people; it ends with the thaw. -->
         <key>winter</key>
+        <needs><li>winter+cold</li><li>winter+frosts</li></needs>
         <seasons><li>winter</li></seasons>
         <season>2.5</season>
         <hardSeason>2</hardSeason>
@@ -681,6 +705,7 @@
       <li>
         <!-- A great beast came into the land and drives the others out ahead of it: the herds flee first (brush trampled at the edge), then it is seen; it is killed or moves on. -->
         <key>great</key>
+        <needs><li>greatBeast</li></needs>
         <situationKinds><li>beast</li><li>herds</li></situationKinds>
         <signals><li>greatBeast</li><li>herdsMoving</li></signals>
         <subjects><li><subject>beasts</subject><weight>0.6</weight></li></subjects>
@@ -705,6 +730,7 @@
       <li>
         <!-- A fire or a flood drove the animals from their own ground: smoke at the edge of the land first and the herds moving, then the hungry and frightened ones at the colony. -->
         <key>fire</key>
+        <needs><li>fire</li></needs>
         <seasons><li>summer</li></seasons>
         <season>1</season>
         <signals><li>fire</li><li>flood</li><li>dryLand</li></signals>
@@ -771,6 +797,7 @@
       <li>
         <!-- A good harvest after the hard times: wild bounty first, then the fair and the big orders; after, the first harvest feast. -->
         <key>harvest</key>
+        <needs><li>afterHard+summer</li><li>afterHard+autumn</li><li>afterHard+situation</li></needs>
         <seasons><li>summer</li><li>autumn</li></seasons>
         <season>1.5</season>
         <situationKinds><li>harvest</li><li>fruiting</li><li>herbyear</li></situationKinds>
@@ -791,6 +818,7 @@
       <li>
         <!-- The roads are open and safe: outriders first, then the caravans, markets and regular buyers; after, old debts settled. -->
         <key>roads</key>
+        <needs><li>caravan</li><li>situation</li></needs>
         <situationKinds><li>trade</li><li>road</li><li>fair</li><li>giftroad</li></situationKinds>
         <signals><li>caravan</li></signals>
         <subjects><li><subject>trade</subject><weight>0.6</weight></li><li><subject>peoples</subject><weight>0.2</weight></li></subjects>
@@ -810,6 +838,7 @@
       <li>
         <!-- A town nearby grows rich and spends: ventures first, then commissions and orders; after, contracts due. -->
         <key>boom</key>
+        <needs><li>townsRising</li><li>situation</li></needs>
         <situationKinds><li>rush</li><li>seam</li><li>jubilee</li></situationKinds>
         <signals><li>townsRising</li></signals>
         <subjects><li><subject>trade</subject><weight>0.6</weight></li></subjects>
@@ -872,6 +901,7 @@
       <li>
         <!-- A town grows strong: news first, then its people press their claims and send their own; after, the envoy. -->
         <key>rising</key>
+        <needs><li>townsRising</li><li>event:rising</li></needs>
         <situationKinds><li>rising</li><li>head</li><li>claims</li><li>son</li></situationKinds>
         <signals><li>townsRising</li><li>newLeader</li></signals>
         <subjects><li><subject>peoples</subject><weight>0.5</weight></li></subjects>
@@ -888,6 +918,7 @@
       <li>
         <!-- A town is failing: scouts and rumours first, then the refugees and the rationed food; after, the rebuilding. -->
         <key>falling</key>
+        <needs><li>townsFalling</li><li>event:exile</li><li>event:trek</li></needs>
         <situationKinds><li>exile</li><li>trek</li><li>rebuild</li></situationKinds>
         <signals><li>townsFalling</li><li>refugees</li><li>afterWar</li></signals>
         <subjects><li><subject>peoples</subject><weight>0.5</weight></li></subjects>
@@ -907,6 +938,7 @@
       <li>
         <!-- Talks and alliances: disputes first, then envoys and talks; after, peacemakers and amends. -->
         <key>envoys</key>
+        <needs><li>envoys</li><li>event:pardon</li></needs>
         <situationKinds><li>peace</li><li>moot</li><li>court</li><li>pardon</li></situationKinds>
         <signals><li>envoys</li></signals>
         <subjects><li><subject>peoples</subject><weight>0.5</weight></li></subjects>
@@ -978,6 +1010,7 @@
       <li>
         <!-- No rain: a dry spell first, then heat and fire; after, the rain that breaks it. -->
         <key>drought</key>
+        <needs><li>dryWeeks+summer</li><li>dryWeeks+hot</li><li>situation+summer</li><li>situation+hot</li></needs>
         <seasons><li>summer</li></seasons>
         <season>2.5</season>
         <hardSeason>1</hardSeason>
@@ -1003,6 +1036,7 @@
       <li>
         <!-- Long rains: the rivers rise and flood; after, the high water and the flooded-out families. -->
         <key>wet</key>
+        <needs><li>longRain</li><li>flood</li><li>situation</li></needs>
         <seasons><li>spring</li><li>autumn</li></seasons>
         <season>2</season>
         <situationKinds><li>water</li><li>mud</li><li>bogroad</li></situationKinds>
@@ -1024,6 +1058,7 @@
       <li>
         <!-- A long hard winter: the first snow early, then the cold snaps and killing frost; after, the thaw and the meltwater. -->
         <key>winter</key>
+        <needs><li>winter+cold</li><li>winter+situation</li><li>frosts</li></needs>
         <seasons><li>winter</li></seasons>
         <season>3</season>
         <hardSeason>2</hardSeason>
@@ -1048,6 +1083,7 @@
       <li>
         <!-- A stormy season: the glass falls first, then lightning, hail and wind; after, the struck trees and the windfall. -->
         <key>storms</key>
+        <needs><li>summer</li><li>autumn</li><li>situation</li></needs>
         <seasons><li>summer</li><li>autumn</li></seasons>
         <season>1.5</season>
         <situationKinds><li>weather</li><li>fire</li></situationKinds>
@@ -1116,6 +1152,7 @@
       <li>
         <!-- Something old was dug up or opened: the finds and the sounds under the ground first, then what was sealed in; after, the place made quiet. -->
         <key>ruins</key>
+        <needs><li>ruins</li></needs>
         <situationKinds><li>ruins</li><li>burial</li></situationKinds>
         <signals><li>ruins</li></signals>
         <subjects><li><subject>strange</subject><weight>0.6</weight></li><li><subject>past</subject><weight>0.4</weight></li></subjects>
@@ -1136,6 +1173,7 @@
       <li>
         <!-- Odd lights in the sky and a hum in the ground: the hum and the voices first, then the dark and the drones; after, the stillness. -->
         <key>lights</key>
+        <needs><li>skyLights</li></needs>
         <signals><li>skyLights</li></signals>
         <subjects><li><subject>strange</subject><weight>0.6</weight></li></subjects>
         <events>
@@ -1154,6 +1192,7 @@
       <li>
         <!-- Old machines stirring: a signal and twitching scrap first, then the machines themselves; after, the wrecks. -->
         <key>machines</key>
+        <needs><li>mechs</li></needs>
         <signals><li>mechs</li></signals>
         <subjects><li><subject>strange</subject><weight>0.6</weight></li><li><subject>war</subject><weight>0.3</weight></li></subjects>
         <events>
@@ -1172,6 +1211,7 @@
       <li>
         <!-- The dead do not rest: a corpse that should not be first, then the dead walking; after, the burials and the bell. -->
         <key>dead</key>
+        <needs><li>none</li></needs>
         <seasons><li>winter</li></seasons>
         <season>1</season>
         <situationKinds><li>dead</li></situationKinds>
@@ -1215,12 +1255,14 @@
       <li>
         <!-- Nothing much: the colony gets on with its own life. -->
         <key>still</key>
+        <needs><li>none</li></needs>
         <lengthMin>0.9</lengthMin><lengthMax>1.1</lengthMax>
         <turnAt>0</turnAt>
       </li>
       <li>
         <!-- After a long run of hard times: rest, repairs and the colony's own life. -->
         <key>mending</key>
+        <needs><li>badRun</li></needs>
         <weight>0.2</weight>
         <signals><li>badRun</li></signals>
         <signal>6</signal>

@@ -129,6 +129,13 @@ namespace ColonyCouncil
                 foreach (var g in v.signals ?? new List<string>())
                     if (!TimesStoryMath.IsSignal(g))
                         yield return "a cause reads an unknown signal: " + g;
+                if (v.needs == null || v.needs.Count == 0) yield return "a cause needs its condition (needs), the reason its words claim, or none: " + v.key;
+                foreach (var need in v.needs ?? new List<string>())
+                {
+                    if (!TimesStoryMath.NeedValid(need)) yield return "a cause's condition names an unknown reason: " + need;
+                    else if (Array.IndexOf(need.Split('+'), TimesStoryMath.OwnSituation) >= 0 && (v.situationKinds == null || v.situationKinds.Count == 0))
+                        yield return "a cause's condition names its own world events, and it has none: " + v.key;
+                }
                 foreach (var e in v.events ?? new List<TimeVariantEvent>())
                     if (e?.incident == null || TimesMath.StageIndex(e.stage) < 0)
                         yield return "a cause's event needs a name and a stage: " + e?.incident;

@@ -37,6 +37,13 @@ namespace ColonyCouncil
         /// <summary>What in the save gives this cause (TimesStoryMath.Signals), each a reason.</summary>
         public List<string> signals = new List<string>();
         public float signal = 3f;
+        /// <summary>
+        /// What must hold for it to come at all, the reason its words claim ("Winter came early and hard" in or right before
+        /// winter, or when the weather's own record shows the frosts): any one entry, each entry one or more reasons joined
+        /// by "+" that must all hold (TimesStoryMath.ReasonHolds). "none" for a cause whose words claim no reason; one with
+        /// no entry never comes.
+        /// </summary>
+        public List<string> needs = new List<string>();
         /// <summary>Its subjects in place of the time's (empty: the time's own): a cause narrows what leans.</summary>
         public List<TimeSubjectWeight> subjects = new List<TimeSubjectWeight>();
         /// <summary>Its own events, each at the stage its cause brings it.</summary>
@@ -60,7 +67,7 @@ namespace ColonyCouncil
     /// <summary>What happened while a time ran, read off the save when its story turns and ends (TimesTracker.Tally).</summary>
     public struct TimeTally
     {
-        /// <summary>The colony's people killed since it began.</summary>
+        /// <summary>The colony's people who died of the time since it began (TimesStoryMath.DeathFits; every death in an older save's time).</summary>
         public int deaths;
         /// <summary>Raids on the colony since it began.</summary>
         public int raids;
@@ -86,13 +93,13 @@ namespace ColonyCouncil
         // ================= What the save gives a cause =================
 
         /// <summary>
-        /// The signals a cause can read (TimesCauses reads each from the game): the land and the season, what came lately
-        /// (the game's own record of when each event last came), the beasts on the colony's land, the peoples, the region's
-        /// world events, the times before, the towns.
+        /// The signals a cause can read (TimesCauses reads each from the game): the land and the season, the weather's own
+        /// record (days of frost, a long rain, weeks with none), what came lately (the game's own record of when each event
+        /// last came), the beasts on the colony's land, the peoples, the region's world events, the times before, the towns.
         /// </summary>
         public static readonly string[] Signals =
         {
-            "cold", "hot", "dryLand", "wetLand",
+            "cold", "hot", "cool", "dryLand", "wetLand", "frosts", "longRain", "dryWeeks",
             "blight", "fire", "flood", "herdsMoving", "skyLights", "mechs", "ruins", "dreams", "landSigns",
             "madAnimal", "greatBeast", "herdSick",
             "theirDead", "raidedUs", "near", "newLeader", "warAbroad", "caravan", "noTrade",
@@ -120,6 +127,83 @@ namespace ColonyCouncil
             if (Array.IndexOf(PictureKinds, kind) < 0) return false;
             bool named = kind == "wx" || kind == "race" || kind == "thing" || kind == "glyph";
             return named ? c > 0 && c < spec.Length - 1 : c < 0;
+        }
+
+        /// <summary>
+        /// A town a cause may name as rising (thriving or better) or falling (poor or worse), as the region shows its fortune
+        /// (the same bounds as the signals townsRising and townsFalling): never a struggling town called rising.
+        /// </summary>
+        public static bool FortuneFits(bool rising, Fortune f) => rising ? f >= Fortune.Thriving : f <= Fortune.Poor;
+
+        // ================= The reason a cause's words claim =================
+
+        /// <summary>A cause whose words claim no reason (a quiet time; the restless dead, whose reason nobody can say).</summary>
+        public const string NoReason = "none";
+
+        /// <summary>One of the cause's own kinds of world event runs near the colony (its situationKinds).</summary>
+        public const string OwnSituation = "situation";
+
+        /// <summary>A kind of world event by name runs near the colony: event:rising.</summary>
+        public const string EventPrefix = "event:";
+
+        /// <summary>A season holds while it lasts and for this many days before it begins ("Winter came early": the last week of autumn).</summary>
+        public const int SeasonAheadDays = 7;
+
+        /// <summary>A reason a cause's condition can name: none, its own world events, a world event by kind, a season, a signal.</summary>
+        public static bool ReasonValid(string reason) =>
+            reason == NoReason || reason == OwnSituation || reason != null && reason.StartsWith(EventPrefix) && reason.Length > EventPrefix.Length
+            || Array.IndexOf(TimesMath.Seasons, reason) >= 0 || IsSignal(reason);
+
+        /// <summary>One entry of a cause's condition: one or more reasons joined by "+", "none" only on its own.</summary>
+        public static bool NeedValid(string need)
+        {
+            if (string.IsNullOrEmpty(need)) return false;
+            var parts = need.Split('+');
+            foreach (var p in parts)
+                if (!ReasonValid(p) || p == NoReason && parts.Length > 1)
+                    return false;
+            return true;
+        }
+
+        /// <summary>
+        /// The reason a cause's words claim holds now (the player's rule: what the words say happens is what the player sees):
+        /// one of its condition's entries holds in full. <paramref name="signals"/> are what the save gives
+        /// (TimesCauses.Signals), <paramref name="seasons"/> the season now and the one about to begin (SeasonAheadDays),
+        /// <paramref name="runningKinds"/> the kinds of world event running near the colony. A cause with no condition never
+        /// comes; "none" always may.
+        /// </summary>
+        public static bool ReasonHolds(TimeVariant v, ICollection<string> signals, ICollection<string> seasons, ICollection<string> runningKinds)
+        {
+            if (v?.needs == null) return false;
+            foreach (var need in v.needs)
+            {
+                if (!NeedValid(need)) continue;
+                bool all = true;
+                foreach (var p in need.Split('+'))
+                    if (!Holds(p, v, signals, seasons, runningKinds))
+                    {
+                        all = false;
+                        break;
+                    }
+                if (all) return true;
+            }
+            return false;
+        }
+
+        private static bool Holds(string reason, TimeVariant v, ICollection<string> signals, ICollection<string> seasons, ICollection<string> runningKinds)
+        {
+            if (reason == NoReason) return true;
+            if (reason == OwnSituation)
+            {
+                if (v.situationKinds == null || runningKinds == null) return false;
+                foreach (var k in v.situationKinds)
+                    if (k != null && runningKinds.Contains(k))
+                        return true;
+                return false;
+            }
+            if (reason.StartsWith(EventPrefix)) return runningKinds != null && runningKinds.Contains(reason.Substring(EventPrefix.Length));
+            if (Array.IndexOf(TimesMath.Seasons, reason) >= 0) return seasons != null && seasons.Contains(reason);
+            return signals != null && signals.Contains(reason);
         }
 
         // ================= Choosing the cause =================
@@ -161,7 +245,7 @@ namespace ColonyCouncil
             return s;
         }
 
-        /// <summary>One of the variants by weight (<paramref name="roll"/> 0 to 1); null for none.</summary>
+        /// <summary>One of the variants by weight (<paramref name="roll"/> 0 to 1); null for none (the time is then its plain form).</summary>
         public static string ChooseVariant(IList<(string key, float score)> scored, float roll)
         {
             if (scored == null || scored.Count == 0) return null;
@@ -281,7 +365,8 @@ namespace ColonyCouncil
                 case TimesMath.Beasts: hurt = t.deaths > 0 || t.raging > 0; break;
                 case TimesMath.Weather: hurt = t.deaths > 0 || !t.fed; break;
                 case TimesMath.OldPowers: hurt = t.deaths > 0 || t.strange > 0; break;
-                case TimesMath.HardYears: hurt = t.deaths > 0 || !t.fed; break;
+                // Its words speak of the stores only ("the colony is going short too"): a death alone does not make it so.
+                case TimesMath.HardYears: hurt = !t.fed; break;
                 case TimesMath.Signs: hurt = t.answers < 1; break;
                 case TimesMath.Plenty: hurt = t.traded < 1 && t.kind < 1; break;
                 case TimesMath.Peoples: hurt = t.goodwill < 0 && t.kind < 1; break;
@@ -289,6 +374,76 @@ namespace ColonyCouncil
                 default: hurt = t.deaths > 0; break;
             }
             return hurt ? Hurt : Held;
+        }
+
+        // ================= What happened since it began =================
+
+        /// <summary>What the save held as a time began was kept (a count of 0 or more); not for a time from a save older than its story (-1).</summary>
+        public static bool Kept(int at) => at >= 0;
+
+        /// <summary>How many since a time began, from the count then and now: none when nothing was kept (an older save's time), never below 0.</summary>
+        public static int Since(int at, int now) => Kept(at) ? Math.Max(0, now - at) : 0;
+
+        /// <summary>
+        /// A count of how a running time began, as loaded (-1 when the save had none): 0.449.0 wrote nothing for a count of 0,
+        /// so a time with its story (<paramref name="storied"/>: its cause, or its other count kept) had 0; a time from a save
+        /// before the stories kept nothing (-1).
+        /// </summary>
+        public static int LoadedAt(int at, bool storied) => at >= 0 ? at : storied ? 0 : -1;
+
+        /// <summary>
+        /// An older save's time, which kept nothing of how it began, is read from the load on while its heart is still to come
+        /// or under way (early, heart); loaded past its heart, it tells no turning point and no ending it cannot know.
+        /// </summary>
+        public static bool TallyFromLoad(int stage) => stage == 0 || stage == 1;
+
+        // ================= The time's own dead =================
+
+        /// <summary>
+        /// How one of the colony's people died (TimesTracker.DeathOf): killed by a people's fighters or their turrets, by an
+        /// animal, a machine, something strange, by what fell from the sky; or of a sickness, hunger, the cold, the heat, a
+        /// fire; or otherwise.
+        /// </summary>
+        public const string DeathPeople = "people", DeathAnimal = "animal", DeathMech = "mech", DeathStrange = "strange", DeathFalling = "falling",
+            DeathSickness = "sickness", DeathHunger = "hunger", DeathCold = "cold", DeathHeat = "heat", DeathFire = "fire", DeathOther = "other";
+
+        public static readonly string[] DeathKinds =
+            { DeathPeople, DeathAnimal, DeathMech, DeathStrange, DeathFalling, DeathSickness, DeathHunger, DeathCold, DeathHeat, DeathFire, DeathOther };
+
+        /// <summary>The colony's dead a running time keeps (who, when, how): more than enough for its turn and its ending, which ask only whether any of its own died.</summary>
+        public const int MaxDeaths = 16;
+
+        /// <summary>
+        /// A death was the time's own, as its words have it ("paid for it in lives", "the beasts cost lives", "it took its
+        /// toll", "what fell took people from us"): a war's by its people (their fighters, turrets or animals; with no people
+        /// named, by any people's), the beasts' by a wild animal, a sickness's of a sickness, the weather's of the cold, the
+        /// heat, hunger or a fire nobody set, the hard years' of hunger or the cold, the old powers' by something strange or a
+        /// machine, the sky's by what fell or the machines that came down with it. <paramref name="killer"/> and
+        /// <paramref name="people"/> are factions' load ids (-1 for none). The other times count no dead.
+        /// </summary>
+        public static bool DeathFits(string key, string how, int killer, int people)
+        {
+            switch (key)
+            {
+                case TimesMath.War: return killer >= 0 && (people >= 0 ? killer == people : how == DeathPeople);
+                case TimesMath.Beasts: return how == DeathAnimal && killer < 0;
+                case TimesMath.Sickness: return how == DeathSickness;
+                case TimesMath.Weather: return how == DeathCold || how == DeathHeat || how == DeathHunger || how == DeathFire && killer < 0;
+                case TimesMath.HardYears: return how == DeathHunger || how == DeathCold;
+                case TimesMath.OldPowers: return how == DeathStrange || how == DeathMech;
+                case TimesMath.Sky: return how == DeathFalling || how == DeathMech;
+                default: return false;
+            }
+        }
+
+        /// <summary>Which of the dead to let go when the log is full (<paramref name="fits"/>: each one's DeathFits, oldest first): the oldest not the time's own, else the oldest.</summary>
+        public static int DropAt(IList<bool> fits)
+        {
+            if (fits == null) return 0;
+            for (int i = 0; i < fits.Count; i++)
+                if (!fits[i])
+                    return i;
+            return 0;
         }
 
         // ================= The ending =================

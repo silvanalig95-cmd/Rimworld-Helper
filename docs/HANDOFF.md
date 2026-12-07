@@ -112,6 +112,61 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, released 0.451.1; a review of 0.449.0, the times' causes, storylines and sequences): eight
+  faults.** A cause came whether or not the reason its words give held: "Winter came early and hard" in midsummer, "After
+  the hard times" with none before, "A time to mend" after no run of hard ones, "{PEOPLE} lost people fighting the
+  colony" with nobody lost. Each of the 38 causes now has its condition (`needs` in `Defs/TimesDefs/Rimfolk_Times.xml`,
+  checked by `TimesStoryMath.ReasonHolds`; any one entry, reasons joined by "+" all holding; a season from a week before
+  it begins), and a time with no cause whose reason holds is its plain form. 36 have one: the signs in the sky a comet or
+  lights in the sky lately, the dreams the dream events, the land's signs a strange tree or omen beast; vengeance their
+  dead of the last thirty days, the border war their town near, the hungry war hunger in the region, the warlord a new
+  leader; the comet's stones a comet, the wreck a wreck, the fight above mechanoids or the sky's world event; the failed
+  harvest a blight, hunger or a drought, winterkill or seed-corn event, the closed roads no trader in forty days or an
+  embargo, the hard years after the war a war just ended; the fevers of the cold months autumn or winter at 10 degrees or
+  less, the sickness from a town a sickness running there, the bad water the wells' event, the refugees' sickness
+  refugees, the herds' sickness a sick herd; the madness a mad or sick animal, the starving winter winter with cold or
+  frosts, the great beast one on the land, the beasts driven out a fire; the good harvest after a hard time that ended
+  well in summer, autumn or a harvest event, the open roads a caravan or a road event, the boom a rising town or its
+  event; the rise a rising town or the rising event, the fall a falling town or exiles, the envoys peace talks or a
+  pardon; the year without rain twelve dry days or a drought event in summer or great heat, the long rains five wet days
+  in seven, a flood or a mud event, the long winter winter with cold or a winter event or three days of frost in seven,
+  the stormy season summer or autumn or a weather event; what was dug up the ruins, the lights lights in the sky, the old
+  machines mechanoids; a time to mend a run of hard times. Two claim no reason: a quiet time and the restless dead ("nobody
+  can say why"). New signals from the weather's own record (`frosts`, `longRain`, `dryWeeks`) and `cool`. A test fails
+  for a cause with no condition. Every colonist's death in a time was the time's own, so a death of fever ended a war in
+  a feud and a raid's dead made "the beasts cost lives"; now the time keeps its dead (`TimesTracker.deathLog`: who, when,
+  how and the killer's people, 16 at most, the oldest not its own let go first, begun with each time and let go as it
+  ends; `Patch_Times_Death` on `Pawn.Kill`, a bleed-out put to whoever dealt the newest wound the battle log holds) and
+  counts only its own (`TimesStoryMath.DeathFits`: a war's by its people, the beasts' by a wild animal, a sickness's of
+  sickness, the weather's of cold, heat, hunger or a fire nobody set, the hard years' of hunger or cold, the old powers'
+  by the strange or machines, the sky's by what fell or machines); a time from an older save counts as 0.449 did. Three
+  good endings said nobody was lost at all ("while it lasted", "without losing anyone") and now say whom to: "of it",
+  "by them", "to them" (the war stopped, the sickness passed, the beasts calmed, and two spoken lines). The dead animal found at the edge of the land could be one that bursts as it dies, so a boomalope's blast set
+  the edge alight; the sign now takes only an animal that simply dies (`TimesSigns.QuietDeath`, as the pets' hunts judge
+  it), leaves no living animal if another mod stops the death, and keeps off what lies on the ground. The trampled brush
+  took any grass that looked wild, the anima tree's and the gauranlen's among it (the anima tree's linking needs its
+  grass), and in the fog; now only the land's own wild plants (`map.wildPlantSpawner.AllWildPlants`) in sight and under
+  the open sky, and no sign on a home in space. A time running in a save from before 0.449.0 read every colonist the
+  colony had ever lost as lost in it and its people's whole goodwill as the change, so its turning point said "The colony
+  has paid for it in lives" and it ended in a feud, "the beasts cost lives", scars or "unsettled" for nothing; such a time
+  is now read from the load on in its early stage or its heart and tells no story once past its heart
+  (`TimesStoryMath.LoadedAt`, `TallyFromLoad`), 0.449.0's own saves (which wrote no count of 0) load as 0, and the counts
+  are always written now. The hard years' turning point said "The colony is going short too" when someone had died with
+  the stores full; it reads the stores only, as its words do. A town rising or falling ({CAUSE} of the boom, the rise,
+  the fall, the refugees' sickness) named the region's best- or worst-off town whatever its fortune, "the rise of" a
+  struggling town; now only a thriving town rises and a poor one falls (`TimesStoryMath.FortuneFits`), else the words say
+  "a town nearby", and a sentence that opens with such a plain name opens with a capital (messages, the Chronicle, the
+  card, the pills). The History card worked out each event's "how it followed" (a translation with its names) for every
+  row on every frame; now once per card, and the times past are worked out again only when the times change, not every
+  few seconds. Looked over and sound: the signs' places (inside the map, standable, off the home area, zones, roofs,
+  buildings and pawns), the corpse forbidden by the game outside the home area and left to rot; every ending's and
+  turning point's claim against its tally; "came of" naming the time before; the follows weighted, never forcing a time
+  or the same one twice, the quiet roll before them, the hard run (25% to 60%) reset by any time that is not hard; new
+  fields saved under the same names, nothing growing; a faction gone, no colonists, the setting off; the turn read once
+  a day, nothing per tick; every placeholder filled; the History rows fit at the usual width (750 to 870 pixels for the
+  words beside the row's label, the longest about 530). A follow that names a cause whose reason can't hold after it
+  (the signs answered, then "After the hard times") now gives the plenty another cause or its plain form. Tests:
+  TimesTests. **Not tried in the game.**
 - **Done (7 December 2026, the player's answers of 7 December on round B1, "All of them"; released 0.451.0): what
   follows the peoples' visits.** `docs/content-B1-proposals.md` proposals 5 to 9, built by a helper in a worktree. Every
   answer of the 60 touchpoints at the gate and the callers is read by one rule (`PeopleAfterMath.Answers`, an effect the

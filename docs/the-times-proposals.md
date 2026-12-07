@@ -244,8 +244,11 @@ and how it ended. Only events that already exist lean; the code is `Story/Times/
    blight, a fire, a flood, a mad animal, a comet, mechanoids, a ship chunk); a great beast on the land; the peoples'
    deeds of the last thirty days (the colony killed theirs, they raided it, it traded with them) and their town within
    twelve tiles; the region's world events by kind; towns rising or falling; the times before (after a war, after a hard
-   time, a run of hard ones). Every cause can come without a reason; with its own reasons it is the likeliest of its
-   time (tested).
+   time, a run of hard ones). A cause comes only when the reason its words claim holds (its `needs`, since the review
+   of 0.449.0: no "Winter came early and hard" in summer, no "After the hard times" with none before; the quiet time and
+   the restless dead claim none), and a time with no cause whose reason holds is its plain form; with its own reasons a
+   cause is the likeliest of its time (tested). The turn and the ending count only the time's own dead (a war's by its
+   people, the beasts' by wild animals, a sickness's of sickness, and so on; `TimesStoryMath.DeathFits`).
    - War: vengeance (the colony killed theirs), border (their town is near; smoke at the edge of the land), famine
      (they are hungry), warlord (a new leader wants a name).
    - Sickness: the cold months' fevers, the roads (traders from a sick town, named), bad water, the refugees (from a

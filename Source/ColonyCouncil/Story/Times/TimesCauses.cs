@@ -9,10 +9,11 @@ namespace ColonyCouncil
 {
     /// <summary>
     /// Why a time comes, read from the save (the player, 7 December 2026: "it should also have a reason why they occur"):
-    /// the signals a variant's cause reads (TimesStoryMath.Signals) from the land and the season at the seat, the game's
-    /// own record of when each event last came there, the animals on the colony's land, what the peoples did to the colony
-    /// and it to them (FactionMemory), the region's world events and towns, and the times before; and the name the cause
-    /// gives (the people, the trader's people, the town, the great beast). Read once, as a time begins; read only.
+    /// the signals a variant's cause reads (TimesStoryMath.Signals) from the land and the season at the seat and the
+    /// weather's own record there, the game's own record of when each event last came there, the animals on the colony's
+    /// land, what the peoples did to the colony and it to them (FactionMemory), the region's world events and towns, and
+    /// the times before; and the name the cause gives (the people, the trader's people, the town, the great beast). Read
+    /// once, as a time begins; read only.
     /// </summary>
     public static class TimesCauses
     {
@@ -43,10 +44,55 @@ namespace ColonyCouncil
             if (home == null) return;
             float temp = home.mapTemperature.SeasonalTemp;
             if (temp <= 0f || home.mapTemperature.OutdoorTemp <= -8f) s.Add("cold");
+            if (temp <= 10f) s.Add("cool");
             if (temp >= 28f || home.mapTemperature.OutdoorTemp >= 38f) s.Add("hot");
             float rain = home.TileInfo?.rainfall ?? 600f;
             if (rain < 500f) s.Add("dryLand");
             if (rain > 1500f) s.Add("wetLand");
+            // The weather's own record (WeatherBook): three days of frost in the last seven, five wet days in seven, twelve
+            // days with nothing falling. None before the record has seen that many days.
+            var book = WeatherBook.Of(home);
+            if (book == null) return;
+            if (book.Fits(Frosts)) s.Add("frosts");
+            if (book.Fits(LongRain)) s.Add("longRain");
+            if (book.Fits(DryWeeks)) s.Add("dryWeeks");
+        }
+
+        private static readonly List<string> Frosts = new List<string> { "frost:3/7" }, LongRain = new List<string> { "rain:5/7" }, DryWeeks = new List<string> { "dry:12" };
+
+        /// <summary>The season at the seat now and the one about to begin (TimesStoryMath.SeasonAheadDays), as a cause's condition names them.</summary>
+        public static HashSet<string> Seasons(Map home)
+        {
+            var s = new HashSet<string>();
+            if (home == null) return s;
+            try
+            {
+                string now = SeasonWord(GenLocalDate.Season(home));
+                if (now != null) s.Add(now);
+                long ahead = Find.TickManager.TicksAbs + (long)TimesStoryMath.SeasonAheadDays * GenDate.TicksPerDay;
+                string soon = SeasonWord(GenDate.Season(ahead, Find.WorldGrid.LongLatOf(home.Tile)));
+                if (soon != null) s.Add(soon);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the times: reading the season", e);
+            }
+            return s;
+        }
+
+        /// <summary>The game's season as TimesMath.Seasons words it (a season that never turns as summer or winter).</summary>
+        private static string SeasonWord(Season season)
+        {
+            switch (season)
+            {
+                case Season.Spring: return "spring";
+                case Season.Summer:
+                case Season.PermanentSummer: return "summer";
+                case Season.Fall: return "autumn";
+                case Season.Winter:
+                case Season.PermanentWinter: return "winter";
+                default: return null;
+            }
         }
 
         /// <summary>What came at the seat lately, by the game's own record (each with the days it counts).</summary>
@@ -261,7 +307,11 @@ namespace ColonyCouncil
             return kind?.race ?? DefDatabase<ThingDef>.GetNamedSilentFail("Thrumbo");
         }
 
-        /// <summary>The region's town doing best (or worst), and its people.</summary>
+        /// <summary>
+        /// The region's town doing best (or worst), and its people; only a town really rising (thriving or better) or falling
+        /// (poor or worse), so the words never name as rising a town the region shows struggling: none else, and the words
+        /// say "a town nearby".
+        /// </summary>
         private static Settlement Fortuned(bool rising, out Faction whose)
         {
             whose = null;
@@ -270,7 +320,7 @@ namespace ColonyCouncil
             foreach (int id in RegionTowns.InDetail())
             {
                 var f = RegionFortunes.Of(id);
-                if (f == null || !(RiseFall.WorldObjectOf(id) is Settlement s) || s.Faction == null || s.Faction.IsPlayer) continue;
+                if (f == null || !TimesStoryMath.FortuneFits(rising, f.Value) || !(RiseFall.WorldObjectOf(id) is Settlement s) || s.Faction == null || s.Faction.IsPlayer) continue;
                 if (best == null || (rising ? f.Value > bestF : f.Value < bestF))
                 {
                     best = s;
